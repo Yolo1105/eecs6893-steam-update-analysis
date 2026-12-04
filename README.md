@@ -56,3 +56,12 @@ The script compares the seven days before and after each Steam announcement (exc
 ## 4. Cached complaint explanations
 
 Set `OPENAI_API_KEY` in your shell, then run `python run_summaries.py`. This writes summaries for two PUBG events and the first ten flagged events. To generate one event, run `python summarize_event.py --appid 578080 --event-date 2020-11-25 --provider openai`. Existing JSON files are reused without API calls. Before writing, the script checks that each cited excerpt occurs verbatim in its source review. **Never commit an API key or Kaggle credential.**
+
+## 5. Offline dashboard
+
+```bash
+python prepare_dashboard_meta.py
+./run_dashboard.sh
+```
+
+Open `http://localhost:8501` after the server starts. The dashboard reads the locally generated Parquet tables, the committed CSV and JSON results, and cached summaries. It does not run Spark or call the OpenAI API while serving a page. A missing summary shows “Summary not generated”; a missing similarity result shows a placeholder. `data/` remains local and is never committed.
