@@ -65,3 +65,16 @@ python prepare_dashboard_meta.py
 ```
 
 Open `http://localhost:8501` after the server starts. The dashboard reads the locally generated Parquet tables, the committed CSV and JSON results, and cached summaries. It does not run Spark or call the OpenAI API while serving a page. A missing summary shows “Summary not generated”; a missing similarity result shows a placeholder. `data/` remains local and is never committed.
+
+## 6. Similar games graph
+
+With the cleaned review Parquet and game metadata available locally, run GraphFrames using the Spark 4 / Scala 2.13 package:
+
+```bash
+spark-submit --master 'local[*]' --driver-memory 8g \
+  --packages io.graphframes:graphframes-spark4_2.13:0.12.3 build_graph.py
+```
+
+This builds game, tag, and multi-game reviewer vertices. The game similarity score is the mean of tag Jaccard and reviewer Jaccard. `outputs/similar_games.csv` contains five neighbors per top-50 game; `outputs/graph_stats.md` records the graph size. The optional community detection step was not run. The 8g driver setting is half of the 16 GB memory on the measured machine; adjust it to half of your machine's memory when reproducing elsewhere.
+
+`outputs/RUN_REPORT.md` lists each task's acceptance result and artifact paths. The committed result tables, figures, cached summaries, and fitted baseline models are small enough for Git. All raw and derived review data stays under ignored `data/` and is rebuilt with the commands above.
