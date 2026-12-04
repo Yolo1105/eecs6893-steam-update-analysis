@@ -21,3 +21,15 @@ spark-submit --master 'local[*]' --driver-memory 8g timeline.py
 ```
 
 `data/` is ignored by Git. The committed `outputs/` files document the measured run; re-running the scripts regenerates the data locally. The baseline labels and event comparisons are research prototypes and should not be read as ground truth or causal effects.
+
+## 1. Announcement coverage and daily tables
+
+After the source-data commands, build the first-party announcement audit, merged event days, and daily review counts:
+
+```bash
+spark-submit --master 'local[*]' --driver-memory 8g audit_news.py
+spark-submit --master 'local[*]' --driver-memory 8g build_events.py
+spark-submit --master 'local[*]' --driver-memory 8g daily_agg.py
+```
+
+The measured run produced 50 rows in `outputs/news_coverage.csv`, 5,878 events in `data/parquet/events/`, and 1,403 PUBG days in `data/parquet/daily/`. `timeline.py` and these scripts use the same Steam feed filter.
