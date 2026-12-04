@@ -1,0 +1,52 @@
+{
+  "appid": 72850,
+  "event_date": "2015-04-23",
+  "n_reviews": 400,
+  "themes": [
+    {
+      "theme": "Players are upset about the introduction of paid mods for Skyrim, feeling it undermines the community and accessibility.",
+      "size": 209,
+      "topic_hint": "price",
+      "evidence": [
+        {
+          "review_id": "15576256",
+          "quote": "The whole idea of selling mods in a game is.... beyond exorbitant."
+        },
+        {
+          "review_id": "15522278",
+          "quote": "Please do not buy this game, do not download this game on free weekend."
+        }
+      ]
+    },
+    {
+      "theme": "Players are unhappy about the introduction of paid mods.",
+      "size": 72,
+      "topic_hint": "price",
+      "evidence": [
+        {
+          "review_id": "15524058",
+          "quote": "Because ♥♥♥♥ paid mods."
+        },
+        {
+          "review_id": "15552095",
+          "quote": "Paid mods? No thanks."
+        }
+      ]
+    },
+    {
+      "theme": "Players are frustrated about the concept of paying for mods.",
+      "size": 65,
+      "topic_hint": "price",
+      "evidence": [
+        {
+          "review_id": "15585020",
+          "quote": "paying for mods not so much."
+        },
+        {
+          "review_id": "15549708",
+          "quote": "Paying for mods is dumb."
+        }
+      ]
+    }
+  ]
+}

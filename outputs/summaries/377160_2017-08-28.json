@@ -1,0 +1,48 @@
+{
+  "appid": 377160,
+  "event_date": "2017-08-28",
+  "n_reviews": 400,
+  "themes": [
+    {
+      "theme": "Players are frustrated with the introduction of paid mods, feeling it exploits their investment in the game.",
+      "size": 244,
+      "topic_hint": "price",
+      "evidence": [
+        {
+          "review_id": "34621404",
+          "quote": "Unless you want to pay money for the game, each DLC, AND the mods now - avoid this game."
+        }
+      ]
+    },
+    {
+      "theme": "Players strongly oppose the introduction of paid mods.",
+      "size": 94,
+      "topic_hint": "price",
+      "evidence": [
+        {
+          "review_id": "34720225",
+          "quote": "Paid mods."
+        },
+        {
+          "review_id": "34670956",
+          "quote": "NO to paid mods."
+        }
+      ]
+    },
+    {
+      "theme": "Players are frustrated with the Creation Club and its paid mods.",
+      "size": 62,
+      "topic_hint": "content",
+      "evidence": [
+        {
+          "review_id": "34619457",
+          "quote": "Paid mods. That's what creation club is"
+        },
+        {
+          "review_id": "34581895",
+          "quote": "Fuck Creation Club"
+        }
+      ]
+    }
+  ]
+}

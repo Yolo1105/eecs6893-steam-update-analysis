@@ -1,0 +1,52 @@
+{
+  "appid": 346110,
+  "event_date": "2016-09-01",
+  "n_reviews": 400,
+  "themes": [
+    {
+      "theme": "Players are frustrated about paid DLC being released for an unfinished game in early access.",
+      "size": 292,
+      "topic_hint": "content",
+      "evidence": [
+        {
+          "review_id": "25305257",
+          "quote": "Paid DLC for a game that isn't finished yet."
+        },
+        {
+          "review_id": "25345460",
+          "quote": "Why are we getting paid dlc when the game is early access?"
+        }
+      ]
+    },
+    {
+      "theme": "Players are frustrated about paid DLC being offered in an early access game.",
+      "size": 66,
+      "topic_hint": "content",
+      "evidence": [
+        {
+          "review_id": "25314342",
+          "quote": "Paid DLC in an Early Access game."
+        },
+        {
+          "review_id": "25395720",
+          "quote": "Paid DLC in a early access game? No, just no."
+        }
+      ]
+    },
+    {
+      "theme": "Players are frustrated with paid DLC being released while the game is still in Early Access and poorly optimized.",
+      "size": 42,
+      "topic_hint": "content",
+      "evidence": [
+        {
+          "review_id": "25368252",
+          "quote": "the developers released a paid DLC without even being out of Early Access"
+        },
+        {
+          "review_id": "25350949",
+          "quote": "They released TWENTY DOLLAR DLC for an unfinished game that's in early access."
+        }
+      ]
+    }
+  ]
+}

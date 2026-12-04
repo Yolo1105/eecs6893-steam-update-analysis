@@ -1,0 +1,52 @@
+{
+  "appid": 578080,
+  "event_date": "2020-12-11",
+  "n_reviews": 238,
+  "themes": [
+    {
+      "theme": "Players complain about poor performance and unfair matchmaking in the game.",
+      "size": 88,
+      "topic_hint": "performance",
+      "evidence": [
+        {
+          "review_id": "82189225",
+          "quote": "the game is horribly optimised I can get 60 fps in most games at max graphics"
+        },
+        {
+          "review_id": "82299007",
+          "quote": "This game is so broken, do not waste time purchasing"
+        }
+      ]
+    },
+    {
+      "theme": "Players feel disappointed with the game's value for money and performance issues.",
+      "size": 50,
+      "topic_hint": "price",
+      "evidence": [
+        {
+          "review_id": "82530126",
+          "quote": "super disappointed that i spent money on a game i cant play"
+        },
+        {
+          "review_id": "82431069",
+          "quote": "now it feels like one of the games u get on your phone"
+        }
+      ]
+    },
+    {
+      "theme": "Players are frustrated with the prevalence of hackers and the inability to choose maps.",
+      "size": 28,
+      "topic_hint": "content",
+      "evidence": [
+        {
+          "review_id": "82597034",
+          "quote": "Now well , its full of hackers and you can no longer select the map you want"
+        },
+        {
+          "review_id": "82424565",
+          "quote": "Bad game xD so many hackers"
+        }
+      ]
+    }
+  ]
+}

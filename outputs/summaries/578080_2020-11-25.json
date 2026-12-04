@@ -1,0 +1,52 @@
+{
+  "appid": 578080,
+  "event_date": "2020-11-25",
+  "n_reviews": 224,
+  "themes": [
+    {
+      "theme": "Players are frustrated with the prevalence of hackers and bugs affecting gameplay.",
+      "size": 97,
+      "topic_hint": "bugs",
+      "evidence": [
+        {
+          "review_id": "81041173",
+          "quote": "game is just hacker city."
+        },
+        {
+          "review_id": "81228891",
+          "quote": "I SEE MANY HACKERS IN THIS GAME"
+        }
+      ]
+    },
+    {
+      "theme": "Players find the game becomes boring over time and lacks engaging content.",
+      "size": 68,
+      "topic_hint": "content",
+      "evidence": [
+        {
+          "review_id": "81259525",
+          "quote": "gets boring after a while"
+        },
+        {
+          "review_id": "80327449",
+          "quote": "Kinda good but gets boring quick"
+        }
+      ]
+    },
+    {
+      "theme": "Players are frustrated by the inability to choose maps, leading to a negative gaming experience.",
+      "size": 26,
+      "topic_hint": "content",
+      "evidence": [
+        {
+          "review_id": "81378923",
+          "quote": "CAN WE PLEASE CHOOSE WHAT MAP WE WANT TO PLAY?"
+        },
+        {
+          "review_id": "81223312",
+          "quote": "They don't let you choose what map you want to play."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "appid": 271590,
+  "event_date": "2017-06-13",
+  "n_reviews": 400,
+  "themes": [
+    {
+      "theme": "Players are frustrated with the focus on microtransactions and neglect of single player content in GTA V.",
+      "size": 173,
+      "topic_hint": "content",
+      "evidence": [
+        {
+          "review_id": "32424787",
+          "quote": "the multiplayer become a money grabbing scheme full of micro transactions"
+        },
+        {
+          "review_id": "32552208",
+          "quote": "instead they have decided to milk their customers for every dime"
+        }
+      ]
+    },
+    {
+      "theme": "Players are frustrated with Take-Two's pricing and policies regarding modding tools.",
+      "size": 80,
+      "topic_hint": "price",
+      "evidence": [
+        {
+          "review_id": "32531100",
+          "quote": "Wish I hadn't given Rockstar my money."
+        },
+        {
+          "review_id": "32422815",
+          "quote": "Fuck you Take Two and Rockstar!"
+        }
+      ]
+    },
+    {
+      "theme": "Players are upset about the publisher's actions against modding and are unwilling to support them financially.",
+      "size": 62,
+      "topic_hint": "price",
+      "evidence": [
+        {
+          "review_id": "32464868",
+          "quote": "uninstalling GTAV, and wallet closed to this organization"
+        },
+        {
+          "review_id": "32538605",
+          "quote": "I'll never support them again."
+        }
+      ]
+    }
+  ]
+}

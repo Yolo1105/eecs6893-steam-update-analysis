@@ -1,0 +1,44 @@
+{
+  "appid": 252950,
+  "event_date": "2020-09-17",
+  "n_reviews": 400,
+  "themes": [
+    {
+      "theme": "Players are frustrated about being forced to create an Epic account to access a game they paid for.",
+      "size": 199,
+      "topic_hint": "price",
+      "evidence": [
+        {
+          "review_id": "76171977",
+          "quote": "Epic bought it, Epic ruined it."
+        }
+      ]
+    },
+    {
+      "theme": "Players are frustrated that the game requires an Epic Games account to play despite purchasing it on Steam.",
+      "size": 113,
+      "topic_hint": "price",
+      "evidence": [
+        {
+          "review_id": "76242072",
+          "quote": "Can not play anymore - Requires an Epic Games Account."
+        }
+      ]
+    },
+    {
+      "theme": "Players are frustrated with Rocket League's transition to Epic Games and the associated account requirements.",
+      "size": 73,
+      "topic_hint": "price",
+      "evidence": [
+        {
+          "review_id": "76501429",
+          "quote": "I payed for a game in 2015 and agreed to use steam."
+        },
+        {
+          "review_id": "76438967",
+          "quote": "Made rocket league only purchasable to epic"
+        }
+      ]
+    }
+  ]
+}

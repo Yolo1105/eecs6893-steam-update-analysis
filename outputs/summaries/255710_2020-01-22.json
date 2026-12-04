@@ -1,0 +1,48 @@
+{
+  "appid": 255710,
+  "event_date": "2020-01-22",
+  "n_reviews": 258,
+  "themes": [
+    {
+      "theme": "Players are frustrated with the forced addition of a new launcher that negatively impacts gameplay and privacy.",
+      "size": 111,
+      "topic_hint": "price",
+      "evidence": [
+        {
+          "review_id": "62358272",
+          "quote": "they just forced a new Paradox Launcher to a single player game"
+        },
+        {
+          "review_id": "62283966",
+          "quote": "please invest your time and money in game development and not in an useless launcher"
+        }
+      ]
+    },
+    {
+      "theme": "Players express frustration with the new launcher and perceived unnecessary content changes.",
+      "size": 96,
+      "topic_hint": "content",
+      "evidence": [
+        {
+          "review_id": "62254912",
+          "quote": "the new launcher is dumb and irritating."
+        }
+      ]
+    },
+    {
+      "theme": "Players are frustrated with the new launcher negatively impacting their gaming experience.",
+      "size": 31,
+      "topic_hint": "content",
+      "evidence": [
+        {
+          "review_id": "62592151",
+          "quote": "New launcher ruined this."
+        },
+        {
+          "review_id": "62281524",
+          "quote": "the new Launcher is an absolute NO-GO!"
+        }
+      ]
+    }
+  ]
+}

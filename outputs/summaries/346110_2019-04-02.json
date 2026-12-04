@@ -1,0 +1,48 @@
+{
+  "appid": 346110,
+  "event_date": "2019-04-02",
+  "n_reviews": 57,
+  "themes": [
+    {
+      "theme": "Players frequently complain about bugs and glitches that severely impact gameplay experience.",
+      "size": 19,
+      "topic_hint": "bugs",
+      "evidence": [
+        {
+          "review_id": "49980518",
+          "quote": "However ARK is a severely buggy game"
+        },
+        {
+          "review_id": "49969645",
+          "quote": "this game's glitches and bugs are impossible to avoid"
+        }
+      ]
+    },
+    {
+      "theme": "Players are frustrated with the game's numerous bugs and the developers' focus on releasing DLC instead of fixing core issues.",
+      "size": 14,
+      "topic_hint": "content",
+      "evidence": [
+        {
+          "review_id": "50050868",
+          "quote": "the developers have done everything they can to squeeze more money out of the players by releasing more DLC"
+        },
+        {
+          "review_id": "49936392",
+          "quote": "instead of fixing the many MANY bugs, devs decide to make unfinished DLC's"
+        }
+      ]
+    },
+    {
+      "theme": "Players are frustrated with numerous bugs and server issues affecting gameplay.",
+      "size": 11,
+      "topic_hint": "bugs",
+      "evidence": [
+        {
+          "review_id": "49970674",
+          "quote": "Servers are very very laggy with constant crashes and server rollbacks!"
+        }
+      ]
+    }
+  ]
+}

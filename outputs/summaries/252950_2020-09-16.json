@@ -1,0 +1,44 @@
+{
+  "appid": 252950,
+  "event_date": "2020-09-16",
+  "n_reviews": 400,
+  "themes": [
+    {
+      "theme": "Players are frustrated that the game now requires an Epic Games account to play, impacting their experience.",
+      "size": 151,
+      "topic_hint": "price",
+      "evidence": [
+        {
+          "review_id": "76185253",
+          "quote": "No longer a steam game, needs epic games store account to play."
+        }
+      ]
+    },
+    {
+      "theme": "Players are frustrated with the requirement of an Epic Games account to access the game.",
+      "size": 73,
+      "topic_hint": "price",
+      "evidence": [
+        {
+          "review_id": "76132060",
+          "quote": "You have to have an Epic Games account to play now."
+        },
+        {
+          "review_id": "76171496",
+          "quote": "Now requires epic games account to play."
+        }
+      ]
+    },
+    {
+      "theme": "Players are frustrated that the game now requires an Epic account to play.",
+      "size": 71,
+      "topic_hint": "price",
+      "evidence": [
+        {
+          "review_id": "76222763",
+          "quote": "Now requires Epic account. Now uninstalled."
+        }
+      ]
+    }
+  ]
+}

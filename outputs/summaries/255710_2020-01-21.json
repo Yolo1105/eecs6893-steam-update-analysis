@@ -1,0 +1,48 @@
+{
+  "appid": 255710,
+  "event_date": "2020-01-21",
+  "n_reviews": 327,
+  "themes": [
+    {
+      "theme": "Players are frustrated with the forced new launcher that negatively impacts gameplay and performance.",
+      "size": 274,
+      "topic_hint": "content",
+      "evidence": [
+        {
+          "review_id": "62252419",
+          "quote": "the new launcher they force upon user was made for Windows only."
+        }
+      ]
+    },
+    {
+      "theme": "Players feel that expansions have negatively impacted the core gameplay experience of the city-building simulation.",
+      "size": 37,
+      "topic_hint": "content",
+      "evidence": [
+        {
+          "review_id": "62308984",
+          "quote": "the expansions changed the game more and more and now I barely recognize it."
+        },
+        {
+          "review_id": "62577882",
+          "quote": "numerous, questionable design, production and marketing decisions"
+        }
+      ]
+    },
+    {
+      "theme": "Players are frustrated with the addition of a spyware launcher that disrupts gameplay.",
+      "size": 16,
+      "topic_hint": "bugs",
+      "evidence": [
+        {
+          "review_id": "62488456",
+          "quote": "BS spyware launcher update on an otherwise great game."
+        },
+        {
+          "review_id": "62330172",
+          "quote": "now features a spyware Launcher which has broken the game."
+        }
+      ]
+    }
+  ]
+}

@@ -52,3 +52,7 @@ python event_impact.py
 ```
 
 The script compares the seven days before and after each Steam announcement (excluding the event day), applies Welch tests to daily complaint rates, and estimates false alerts using days without nearby announcements. The measured run has 5,878 event rows and a mean per-game placebo alert rate of 8.88%. The PUBG pilot's +14.7/−8.5 percentage-point figures describe **recommendation-rate** changes. **Complaint-rate changes are expected to have the opposite sign**; `outputs/pubg_two_events.json` retains both measurements. These are observational comparisons, not proof that an announcement caused the change.
+
+## 4. Cached complaint explanations
+
+Set `OPENAI_API_KEY` in your shell, then run `python run_summaries.py`. This writes summaries for two PUBG events and the first ten flagged events. To generate one event, run `python summarize_event.py --appid 578080 --event-date 2020-11-25 --provider openai`. Existing JSON files are reused without API calls. Before writing, the script checks that each cited excerpt occurs verbatim in its source review. **Never commit an API key or Kaggle credential.**
