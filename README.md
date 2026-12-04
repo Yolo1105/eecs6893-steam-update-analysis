@@ -33,3 +33,14 @@ spark-submit --master 'local[*]' --driver-memory 8g daily_agg.py
 ```
 
 The measured run produced 50 rows in `outputs/news_coverage.csv`, 5,878 events in `data/parquet/events/`, and 1,403 PUBG days in `data/parquet/daily/`. `timeline.py` and these scripts use the same Steam feed filter.
+
+## 2. Weak labels and topic scores
+
+```bash
+spark-submit --master 'local[*]' --driver-memory 8g weak_label.py
+python train_baseline.py
+python score_all.py
+spark-submit --master 'local[*]' --driver-memory 8g daily_topics.py
+```
+
+The five rules label performance, bugs, balance, content, and price complaints. `train_baseline.py` draws about two million reviews, splits by game, and fits TF-IDF logistic regressions. The trained models are in `models/baseline/`; the full score and daily topic tables are regenerated under ignored `data/parquet/` paths. **The reported F1 scores measure agreement with keyword-generated weak labels, not accuracy against human labels.**
