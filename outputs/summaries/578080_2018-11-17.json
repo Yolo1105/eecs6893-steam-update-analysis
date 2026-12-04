@@ -1,0 +1,48 @@
+{
+  "appid": 578080,
+  "event_date": "2018-11-17",
+  "n_reviews": 400,
+  "themes": [
+    {
+      "theme": "Players frequently complain about bugs and server issues affecting gameplay.",
+      "size": 171,
+      "topic_hint": "bugs",
+      "evidence": [
+        {
+          "review_id": "46034073",
+          "quote": "the sad thing about these game is server, bugs and time to time u find people playing with cheats"
+        },
+        {
+          "review_id": "45905279",
+          "quote": "at the moment it's a broken down mess that is probably never be fixed"
+        }
+      ]
+    },
+    {
+      "theme": "Players are frustrated with persistent bugs and lack of fixes in the game.",
+      "size": 34,
+      "topic_hint": "bugs",
+      "evidence": [
+        {
+          "review_id": "46053011",
+          "quote": "So many bugs have been around since early access and still plague the game."
+        },
+        {
+          "review_id": "45907735",
+          "quote": "Desync - I absolutely love getting killed 20 feet around a corner."
+        }
+      ]
+    },
+    {
+      "theme": "Players feel the game has deteriorated due to developers prioritizing profit over fixing issues.",
+      "size": 100,
+      "topic_hint": "price",
+      "evidence": [
+        {
+          "review_id": "45896261",
+          "quote": "developers have spent more time trying to grab money than fixing issues."
+        }
+      ]
+    }
+  ]
+}

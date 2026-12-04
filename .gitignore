@@ -1,0 +1,14 @@
+/data/
+/.venv/
+/.kaggle/
+/.hf-cache/
+/.ivy2/
+/.config/
+/.cache/
+/.sparkStaging/
+/work/
+/__pycache__/
+*.py[cod]
+.DS_Store
+*.zip
+/outputs/*.log

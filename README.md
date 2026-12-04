@@ -1,1 +1,80 @@
-# eecs6893-steam-update-analysis
+# EECS 6893 · Steam Update Impact Analysis
+
+This project analyzes Steam reviews around official game announcements. The fixed review source is Kaggle's [Steam Reviews 2021](https://www.kaggle.com/datasets/najzeko/steam-reviews-2021) (`najzeko/steam-reviews-2021`). The full run contains 21,747,371 raw reviews and 7,713,853 cleaned English reviews. Game metadata comes from [FronkonGames Steam Games Dataset](https://huggingface.co/datasets/FronkonGames/steam-games-dataset); announcement dates come from Steam ISteamNews.
+
+## Reproduce the source data
+
+Use Python 3.12, JDK 17, and enough disk space for the 8 GB source CSV, its shards, Spark working files, and Parquet outputs. Set `JAVA_HOME` to JDK 17. **Run `download.py` to fetch the fixed reviews dataset from Kaggle**; the script does not substitute another dataset. Set up Kaggle CLI credentials if your environment requires them.
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python download.py reviews
+python download.py meta
+python prepare_csv.py data/raw/steam-reviews-2021/steam_reviews.csv data/raw/steam-reviews-2021/shards
+spark-submit --master 'local[*]' --driver-memory 8g explore.py --input data/raw/steam-reviews-2021/shards
+spark-submit --master 'local[*]' --driver-memory 8g clean.py
+END_DATE=$(awk '/最晚评论时间/ {print $3}' outputs/stats.md)
+python fetch_news.py --appids-file outputs/top50_appids.txt --end-date "$END_DATE"
+spark-submit --master 'local[*]' --driver-memory 8g timeline.py
+```
+
+`data/` is ignored by Git. The committed `outputs/` files document the measured run; re-running the scripts regenerates the data locally. The baseline labels and event comparisons are research prototypes and should not be read as ground truth or causal effects.
+
+## 1. Announcement coverage and daily tables
+
+After the source-data commands, build the first-party announcement audit, merged event days, and daily review counts:
+
+```bash
+spark-submit --master 'local[*]' --driver-memory 8g audit_news.py
+spark-submit --master 'local[*]' --driver-memory 8g build_events.py
+spark-submit --master 'local[*]' --driver-memory 8g daily_agg.py
+```
+
+The measured run produced 50 rows in `outputs/news_coverage.csv`, 5,878 events in `data/parquet/events/`, and 1,403 PUBG days in `data/parquet/daily/`. `timeline.py` and these scripts use the same Steam feed filter.
+
+## 2. Weak labels and topic scores
+
+```bash
+spark-submit --master 'local[*]' --driver-memory 8g weak_label.py
+python train_baseline.py
+python score_all.py
+spark-submit --master 'local[*]' --driver-memory 8g daily_topics.py
+```
+
+The five rules label performance, bugs, balance, content, and price complaints. `train_baseline.py` draws about two million reviews, splits by game, and fits TF-IDF logistic regressions. The trained models are in `models/baseline/`; the full score and daily topic tables are regenerated under ignored `data/parquet/` paths. **The reported F1 scores measure agreement with keyword-generated weak labels, not accuracy against human labels.**
+
+## 3. Event impact and placebo dates
+
+```bash
+python event_impact.py
+```
+
+The script compares the seven days before and after each Steam announcement (excluding the event day), applies Welch tests to daily complaint rates, and estimates false alerts using days without nearby announcements. The measured run has 5,878 event rows and a mean per-game placebo alert rate of 8.88%. The PUBG pilot's +14.7/−8.5 percentage-point figures describe **recommendation-rate** changes. **Complaint-rate changes are expected to have the opposite sign**; `outputs/pubg_two_events.json` retains both measurements. These are observational comparisons, not proof that an announcement caused the change.
+
+## 4. Cached complaint explanations
+
+Set `OPENAI_API_KEY` in your shell, then run `python run_summaries.py`. This writes summaries for two PUBG events and the first ten flagged events. To generate one event, run `python summarize_event.py --appid 578080 --event-date 2020-11-25 --provider openai`. Existing JSON files are reused without API calls. Before writing, the script checks that each cited excerpt occurs verbatim in its source review. **Never commit an API key or Kaggle credential.**
+
+## 5. Offline dashboard
+
+```bash
+python prepare_dashboard_meta.py
+./run_dashboard.sh
+```
+
+Open `http://localhost:8501` after the server starts. The dashboard reads the locally generated Parquet tables, the committed CSV and JSON results, and cached summaries. It does not run Spark or call the OpenAI API while serving a page. A missing summary shows “Summary not generated”; a missing similarity result shows a placeholder. `data/` remains local and is never committed.
+
+## 6. Similar games graph
+
+With the cleaned review Parquet and game metadata available locally, run GraphFrames using the Spark 4 / Scala 2.13 package:
+
+```bash
+spark-submit --master 'local[*]' --driver-memory 8g \
+  --packages io.graphframes:graphframes-spark4_2.13:0.12.3 build_graph.py
+```
+
+This builds game, tag, and multi-game reviewer vertices. The game similarity score is the mean of tag Jaccard and reviewer Jaccard. `outputs/similar_games.csv` contains five neighbors per top-50 game; `outputs/graph_stats.md` records the graph size. The optional community detection step was not run. The 8g driver setting is half of the 16 GB memory on the measured machine; adjust it to half of your machine's memory when reproducing elsewhere.
+
+`outputs/RUN_REPORT.md` lists each task's acceptance result and artifact paths. The committed result tables, figures, cached summaries, and fitted baseline models are small enough for Git. All raw and derived review data stays under ignored `data/` and is rebuilt with the commands above.

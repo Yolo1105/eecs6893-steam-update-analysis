@@ -1,0 +1,82 @@
+[
+  {
+    "appid": 578080,
+    "event_date": "2020-11-25",
+    "title": "Black Friday G-Coin Promotion; End of Season 9 Ranked and Rewards Announcement",
+    "before_reviews": 360,
+    "after_reviews": 761,
+    "recommendation_before": 0.5777777777777777,
+    "recommendation_after": 0.7253613666228647,
+    "recommendation_delta_pp": 14.758358884508693,
+    "complaint_before": 0.44086825209750086,
+    "complaint_after": 0.2980078552428473,
+    "complaint_delta_pp": -14.286039685465358,
+    "topics": {
+      "performance": {
+        "before": 0.06143298712134757,
+        "after": 0.03509837588927704,
+        "delta_pp": -2.633461123207053
+      },
+      "bugs": {
+        "before": 0.05548334195666271,
+        "after": 0.04230076363195639,
+        "delta_pp": -1.3182578324706324
+      },
+      "balance": {
+        "before": 0.018918296854160077,
+        "after": 0.013500445707279287,
+        "delta_pp": -0.541785114688079
+      },
+      "content": {
+        "before": 0.06217320084974735,
+        "after": 0.04502742735585923,
+        "delta_pp": -1.7145773493888115
+      },
+      "price": {
+        "before": 0.05871262108969958,
+        "after": 0.03965954566521972,
+        "delta_pp": -1.9053075424479864
+      }
+    }
+  },
+  {
+    "appid": 578080,
+    "event_date": "2020-12-11",
+    "title": "Dev letter - Weapon Sound Selection System",
+    "before_reviews": 385,
+    "after_reviews": 496,
+    "recommendation_before": 0.6233766233766234,
+    "recommendation_after": 0.5383064516129032,
+    "recommendation_delta_pp": -8.507017176372011,
+    "complaint_before": 0.4084553186996796,
+    "complaint_after": 0.4637218965799912,
+    "complaint_delta_pp": 5.526657788031159,
+    "topics": {
+      "performance": {
+        "before": 0.060101489988708026,
+        "after": 0.03581105991499063,
+        "delta_pp": -2.4290430073717397
+      },
+      "bugs": {
+        "before": 0.04650678895039797,
+        "after": 0.05483544658761181,
+        "delta_pp": 0.8328657637213841
+      },
+      "balance": {
+        "before": 0.007148526077097505,
+        "after": 0.02064104006142647,
+        "delta_pp": 1.3492513984328967
+      },
+      "content": {
+        "before": 0.057572433831832324,
+        "after": 0.047379870850890175,
+        "delta_pp": -1.019256298094215
+      },
+      "price": {
+        "before": 0.06341710503364638,
+        "after": 0.053664887189204306,
+        "delta_pp": -0.9752217844442073
+      }
+    }
+  }
+]
