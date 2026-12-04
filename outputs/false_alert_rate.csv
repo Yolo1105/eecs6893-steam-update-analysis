@@ -1,0 +1,51 @@
+appid,game_name,sampled_days,flagged_days,false_alert_rate
+240,Counter-Strike: Source,50,2,0.04
+620,Portal 2,50,2,0.04
+4000,Garry's Mod,50,1,0.02
+8870,BioShock Infinite,50,8,0.16
+8930,Sid Meier's Civilization® V,50,4,0.08
+48700,Mount & Blade: Warband,50,1,0.02
+72850,The Elder Scrolls V: Skyrim,50,3,0.06
+105600,Terraria,50,3,0.06
+107410,Arma 3,50,6,0.12
+203160,Tomb Raider Game of the Year,50,1,0.02
+218620,PAYDAY 2,50,6,0.12
+227300,Euro Truck Simulator 2,50,4,0.08
+239140,Dying Light,50,6,0.12
+242760,The Forest,50,2,0.04
+250900,The Binding of Isaac: Rebirth,50,3,0.06
+252490,Rust,50,4,0.08
+252950,Rocket League®,50,5,0.1
+255710,Cities: Skylines,50,13,0.26
+264710,Subnautica,50,6,0.12
+271590,Grand Theft Auto V Legacy,50,7,0.14
+275850,No Man's Sky,50,7,0.14
+281990,Stellaris,50,9,0.18
+289070,Sid Meier’s Civilization® VI,50,9,0.18
+292030,The Witcher 3: Wild Hunt,50,1,0.02
+294100,RimWorld,50,5,0.1
+322330,Don't Starve Together,50,1,0.02
+346110,ARK: Survival Evolved,50,9,0.18
+359550,Tom Clancy's Rainbow Six® Siege X,50,10,0.2
+367520,Hollow Knight,50,8,0.16
+374320,DARK SOULS™ III,50,3,0.06
+377160,Fallout 4,50,9,0.18
+379720,DOOM,50,2,0.04
+381210,Dead by Daylight,50,2,0.04
+391540,Undertale,50,3,0.06
+394360,Hearts of Iron IV,50,5,0.1
+413150,Stardew Valley,50,4,0.08
+427520,Factorio,50,1,0.02
+431960,Wallpaper Engine,50,2,0.04
+435150,Divinity: Original Sin 2 - Definitive Edition,50,6,0.12
+477160,Human Fall Flat,50,2,0.04
+489830,The Elder Scrolls V: Skyrim Special Edition,50,6,0.12
+578080,PUBG: BATTLEGROUNDS,50,9,0.18
+582010,Monster Hunter: World,50,3,0.06
+648800,Raft,50,5,0.1
+698780,Doki Doki Literature Club!,50,0,0.0
+739630,Phasmophobia,50,0,0.0
+782330,DOOM Eternal,50,0,0.0
+814380,Sekiro™: Shadows Die Twice - GOTY Edition,50,10,0.2
+945360,Among Us,50,2,0.04
+1145360,Hades,50,2,0.04

@@ -44,3 +44,11 @@ spark-submit --master 'local[*]' --driver-memory 8g daily_topics.py
 ```
 
 The five rules label performance, bugs, balance, content, and price complaints. `train_baseline.py` draws about two million reviews, splits by game, and fits TF-IDF logistic regressions. The trained models are in `models/baseline/`; the full score and daily topic tables are regenerated under ignored `data/parquet/` paths. **The reported F1 scores measure agreement with keyword-generated weak labels, not accuracy against human labels.**
+
+## 3. Event impact and placebo dates
+
+```bash
+python event_impact.py
+```
+
+The script compares the seven days before and after each Steam announcement (excluding the event day), applies Welch tests to daily complaint rates, and estimates false alerts using days without nearby announcements. The measured run has 5,878 event rows and a mean per-game placebo alert rate of 8.88%. The PUBG pilot's +14.7/−8.5 percentage-point figures describe **recommendation-rate** changes. **Complaint-rate changes are expected to have the opposite sign**; `outputs/pubg_two_events.json` retains both measurements. These are observational comparisons, not proof that an announcement caused the change.
