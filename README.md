@@ -1,1 +1,23 @@
-# eecs6893-steam-update-analysis
+# EECS 6893 · Steam Update Impact Analysis
+
+This project analyzes Steam reviews around official game announcements. The fixed review source is Kaggle's [Steam Reviews 2021](https://www.kaggle.com/datasets/najzeko/steam-reviews-2021) (`najzeko/steam-reviews-2021`). The full run contains 21,747,371 raw reviews and 7,713,853 cleaned English reviews. Game metadata comes from [FronkonGames Steam Games Dataset](https://huggingface.co/datasets/FronkonGames/steam-games-dataset); announcement dates come from Steam ISteamNews.
+
+## Reproduce the source data
+
+Use Python 3.12, JDK 17, and enough disk space for the 8 GB source CSV, its shards, Spark working files, and Parquet outputs. Set `JAVA_HOME` to JDK 17. **Run `download.py` to fetch the fixed reviews dataset from Kaggle**; the script does not substitute another dataset. Set up Kaggle CLI credentials if your environment requires them.
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python download.py reviews
+python download.py meta
+python prepare_csv.py data/raw/steam-reviews-2021/steam_reviews.csv data/raw/steam-reviews-2021/shards
+spark-submit --master 'local[*]' --driver-memory 8g explore.py --input data/raw/steam-reviews-2021/shards
+spark-submit --master 'local[*]' --driver-memory 8g clean.py
+END_DATE=$(awk '/最晚评论时间/ {print $3}' outputs/stats.md)
+python fetch_news.py --appids-file outputs/top50_appids.txt --end-date "$END_DATE"
+spark-submit --master 'local[*]' --driver-memory 8g timeline.py
+```
+
+`data/` is ignored by Git. The committed `outputs/` files document the measured run; re-running the scripts regenerates the data locally. The baseline labels and event comparisons are research prototypes and should not be read as ground truth or causal effects.
