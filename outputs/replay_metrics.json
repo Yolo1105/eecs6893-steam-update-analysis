@@ -1,0 +1,19 @@
+{
+  "topic": "steam-replay-eb10cb91955e419296b859b786343522",
+  "spark_version": "4.0.1",
+  "appid": 578080,
+  "limit": 2218,
+  "reviews": 2218,
+  "recommended": 1413,
+  "utc_days": 31,
+  "first_utc_date": "2020-11-18",
+  "last_utc_date": "2020-12-18",
+  "max_offsets_per_trigger": 250,
+  "microbatches": 9,
+  "ordered_review_parity": true,
+  "daily_parity": true,
+  "elapsed_seconds": 3.5289665,
+  "reviews_per_second": 628.5126254386377,
+  "p95_latency_ms": 3398.029042,
+  "timing": "Local monotonic clock from producer.send to successful review Parquet write per microbatch. Nearest-rank p95 across reviews. Throughput uses first send to last write. Includes Spark query startup after publishing. Excludes verification, daily aggregation and dashboard."
+}

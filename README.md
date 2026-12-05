@@ -78,3 +78,22 @@ spark-submit --master 'local[*]' --driver-memory 8g \
 This builds game, tag, and multi-game reviewer vertices. The game similarity score is the mean of tag Jaccard and reviewer Jaccard. `outputs/similar_games.csv` contains five neighbors per top-50 game; `outputs/graph_stats.md` records the graph size. The optional community detection step was not run. The 8g driver setting is half of the 16 GB memory on the measured machine; adjust it to half of your machine's memory when reproducing elsewhere.
 
 `outputs/RUN_REPORT.md` lists each task's acceptance result and artifact paths. The committed result tables, figures, cached summaries, and fitted baseline models are small enough for Git. All raw and derived review data stays under ignored `data/` and is rebuilt with the commands above.
+
+## 7. Model comparison and historical replay
+
+[Zeming Liang’s results and reproduction guide](outputs/MODEL_AND_REPLAY.md) covers the GPU experiment, the 300-review blind test and three Kafka replay runs. On 3,000 held-out reviews, macro-F1 against keyword labels was **0.667 for TF-IDF** and **0.776 for DistilBERT** with matched training data. Human evaluation is pending. The original full-data baseline and batch dashboard are unchanged.
+
+To see the PUBG replay without downloading the archive or running Kafka, start `python -m streamlit run app.py --server.address 127.0.0.1` and choose **Historical replay** in the sidebar. The saved run reproduces both announcement windows. New verified runs appear automatically. [Dashboard preview](outputs/replay_dashboard.png)
+
+```mermaid
+flowchart TD
+    A["sample_reviews.py · Steam Reviews 2021"] --> B["explore.py and clean.py · separate model and PUBG tables"]
+    B --> C["weak_label.py → model_comparison.py"]
+    C --> D["Paired test on held-out games"]
+    C --> E["Blind panel → human scoring after labeling"]
+    B --> F["replay.py · local Kafka → Spark"]
+    F --> G["Verify review records and daily totals"]
+    G --> H["pages/Historical_replay.py"]
+    I["Saved PUBG run if no verified local run exists"] --> H
+    H --> J["tests/observe_replay.py · optional browser timing"]
+```
