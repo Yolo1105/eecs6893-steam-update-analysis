@@ -1,6 +1,6 @@
 # Event impact
 
-Pilot figures (+14.7pp / −8.5pp) describe recommendation-rate changes. Complaint-rate changes use the same after-minus-before window and are expected to have the opposite sign. Both values are retained in `outputs/pubg_two_events.json`.
+Around 2020-11-25, the change in PUBG recommendation share was +14.76 percentage points and the change in the overall complaint rate was -14.29 points. Around 2020-12-11, the change in PUBG recommendation share was -8.51 percentage points and the change in the overall complaint rate was +5.53 points. Recommendation shares pool each week's votes. Complaint rates average the daily shares. Every downvote counts as a complaint. A recommending review also counts when it contains both a topic keyword and a negative keyword. [Both PUBG windows](pubg_two_events.json)
 
 - Events: 5,878.
 - Flagged events: 786.

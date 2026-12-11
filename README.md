@@ -13,7 +13,11 @@ python -m pip install -r requirements.txt
 python -m streamlit run app.py
 ```
 
-In Windows Command Prompt, activate with `.venv\Scripts\activate.bat`. Select PUBG, open December 11 and find review **82530126** under the value-for-money theme. The replay page displays the verified historical run. Once the four display dependencies are installed, both pages run offline.
+In Windows Command Prompt, activate with `.venv\Scripts\activate.bat`. Once the four display dependencies are installed, both pages run offline.
+
+For the **73-second classroom demo**, start on the November 25 PUBG promotion. In **Update events**, select **2020-12-11**. Hover over the **performance** bars under **Selected event**. Performance complaints fell from **6.01% to 3.58%** of all reviews, averaging each day's share equally. [Before and after rates](outputs/pubg_two_events.json)
+
+Scroll to **Why**. Of **238** complaints in the following week, the largest displayed group had **88** reviews about performance and matchmaking. Its size tells you what players discussed that week. The bars show how the share changed across weeks. In the **50**-review value-for-money group, find **82530126**. Choose **price** under **Source reviews** to see the December 17 excerpt about being unable to play. [December themes and review IDs](outputs/summaries/578080_2020-12-11.json)
 
 ## Check the reported results
 
@@ -70,7 +74,9 @@ The five rules label performance, bugs, balance, content, and price complaints. 
 python event_impact.py
 ```
 
-The script compares the seven days before and after each Steam announcement (excluding the event day), applies Welch tests to daily complaint rates, and estimates false alerts using days without nearby announcements. The measured run has 5,878 event rows and a mean per-game placebo alert rate of 8.88%. The PUBG pilot's +14.7/−8.5 percentage-point figures describe **recommendation-rate** changes. **Complaint-rate changes are expected to have the opposite sign**; `outputs/pubg_two_events.json` retains both measurements. These are observational comparisons, not proof that an announcement caused the change.
+The script compares the seven days before and after each Steam announcement, excluding the event day. It applies Welch tests to daily complaint rates and estimates false alerts on days without nearby announcements. The measured run has 5,878 event rows and a mean per-game placebo alert rate of 8.88%. Other announcements can fall in the same window. [PUBG recommendation timeline and announcement dates](outputs/sample_timeline.png)
+
+Around November 25, the PUBG recommendation share rose **14.76 percentage points** and the overall complaint rate fell **14.29 points**. Around December 11, recommendations fell **8.51 points** and complaints rose **5.53 points**. Recommendation shares pool votes across each week. Complaint rates average the daily shares. Every downvote counts as a complaint. A recommending review also counts when it contains both a topic keyword and a negative keyword. The direction must be measured for each window. [Both PUBG comparisons](outputs/pubg_two_events.json)
 
 ## 4. Cached complaint explanations
 

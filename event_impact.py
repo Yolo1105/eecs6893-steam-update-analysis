@@ -131,7 +131,17 @@ def main():
              f"- Flagged events: {sum(r['flagged'] for r in impacts):,}.",
              f"- Mean per-game false alert rate: {avg_false:.2%}." if avg_false is not None else "- Mean false alert rate: N/A.",
              "- Difference is after minus before, in percentage points; Welch tests use daily rates.", ""]
-    lines.insert(-1, "- Pilot figures are recommendation-rate changes; complaint-rate changes are expected to have the opposite sign. Both are retained in pubg_two_events.json.")
+    cases = []
+    for row in pubg:
+        delta = row["complaint_delta_pp"]
+        complaint = f"{delta:+.2f} points" if delta is not None else "unavailable"
+        cases.append(f"Around {row['event_date']}, the change in PUBG recommendation share was "
+                     f"{row['recommendation_delta_pp']:+.2f} percentage points and the change in the overall complaint rate was {complaint}.")
+    lines[2:2] = [
+        " ".join(cases) + " Recommendation shares pool each week's votes. Complaint rates average the daily shares. Every downvote counts as a complaint. "
+        "A recommending review also counts when it contains both a topic keyword and a negative keyword. [Both PUBG windows](pubg_two_events.json)",
+        "",
+    ]
     for topic in TOPICS:
         ranked = sorted((r for r in impacts if r[f"flagged_{topic}"]),
                         key=lambda r: abs(r[f"delta_{topic}_pp"]), reverse=True)[:10]
