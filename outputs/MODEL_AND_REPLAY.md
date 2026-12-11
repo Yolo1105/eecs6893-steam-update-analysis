@@ -1,6 +1,6 @@
 # Topic detection and historical replay
 
-Zeming Liang · EECS 6893 · December 5, 2026
+Zeming Liang · EECS 6893 · December 5, 2026 experiments · December 11, 2026 Price analysis
 
 ## Does DistilBERT transfer better to other games?
 
@@ -132,6 +132,8 @@ The scorer checks the predictions hash, every key and all 1,500 decisions. It re
 
 ### Replay and measure the dashboard
 
+To replay the 2,218 published votes with local row keys, start with the [packaged pilot](SCALE_REPLAY.md#run-the-packaged-pilot). The procedure below uses the original-ID pilot and adds browser timing.
+
 Start a dedicated [Kafka 4.0.2 broker](https://kafka.apache.org/40/getting-started/quickstart/) on loopback. For a fresh binary installation, set `KAFKA_HOME` to the extracted directory. Use unused ports and a fresh data path. Format the broker **once**.
 
 ```bash
@@ -180,39 +182,33 @@ The rule scored highest on human Price mentions. TF-IDF found the most mentions 
 
 All 200 rows remained after screening for duplicate normalized text within SRec and matches to the 12,000 training reviews. Training and SRec shared 29 games covering 30 test reviews. SRec supplies game IDs only. Review identity and author overlap remain unknown. We used the original review text and the unchanged rule. We reconstructed TF-IDF on its original training rows and applied the saved DistilBERT checkpoint at 128 tokens. Both learned models predicted Price when its probability was strictly above 0.5. Each method reproduced all 3,000 archived Price decisions before scoring SRec. [Evaluator](../evaluate_external_price.py)
 
-### Recompute F1 from the public data
+### Does the result hold on games outside training?
 
-From a fresh checkout, use Python 3 and curl. The first review after the CSV header is row 1. Each saved row contains its SRec test position and three binary Price decisions. The author's file supplies the human labels. [Frozen decisions](external_price_decisions.csv)
+Removing those 30 reviews leaves **170 reviews from 153 games**, including **42** human-marked Price mentions. This retrospective check uses the same predictions and threshold.
+
+| Method | Reviews flagged | True positives | False positives | Missed positives | True negatives | Precision | Recall | F1 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Keyword rule | 35 | 25 | 10 | 17 | 118 | 0.714 | 0.595 | **0.649** |
+| Matched TF-IDF | 70 | 33 | 37 | 9 | 91 | 0.471 | **0.786** | 0.589 |
+| Frozen DistilBERT | 31 | 18 | 13 | 24 | 115 | 0.581 | 0.429 | 0.493 |
+
+The TF-IDF queue took 35 more reviews to check and found eight more true mentions in total. The rule's F1 lead was **+0.060**. Its paired 95% percentile interval was **−0.057 to +0.176**, so either method could lead within this uncertainty. The sample reflects one annotator and the author's review selection. Independent human ratings of the other four project topics remain open.
+
+For the interval, sort the 153 numeric Steam app IDs. Use Python's `random.Random(42).choices` to draw 153 games with replacement, 10,000 times. For each draw, include every review of each selected game, including repeated selections. Pool the counts for both methods on those same reviews, then subtract TF-IDF F1 from rule F1. Take the 2.5th and 97.5th percentiles by linear interpolation at zero-based position `(10000 − 1) × p`. [Calculation](../reproduce_results.py) · [Paired bootstrap method](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html)
+
+### Recompute the tables offline
+
+In the extracted project, run `python -I reproduce_results.py` with Python 3.11 or newer. The program joins the frozen predictions to the human reference by the original 1-based test row and checks game membership against the published training split. It also recomputes the main event rates, matched five-topic scores and historical replay medians. [Frozen Price decisions](external_price_decisions.csv) · [Human Price reference](external_price_reference.csv) · [Project training split](model_comparison.json)
+
+The reference is adapted from Sandy Khosasi, *Steam review aspect dataset* (2024), under CC BY 4.0. It keeps only the Steam app ID and original binary Price label, adding the CSV row position. The full original test CSV has SHA-256 `67bc672a2d7f1a11eb12f7f9ecbd02c6d13a93be17090fff419d18673e323bfb`. [Author’s dataset](https://srec.ai/blog/steam-review-aspect-dataset) · [Pinned original test CSV](https://github.com/ilos-vigil/steam-review-aspect-dataset/blob/6758afdfdda81ed46611810ba11d07cc1ca3a2e4/dataset/v1/test.csv) · [CC BY 4.0 license](https://creativecommons.org/licenses/by/4.0/)
+
+### Re-run the three methods
+
+For fresh model predictions, use the model environment above, its `data/model/weak` table and `data/game_ids.txt`, and the original saved checkpoint under `data/comparison/distilbert`. These local model inputs are outside Git. Download the pinned original SRec test CSV for this step.
 
 ```bash
 mkdir -p data
 curl -fLsS https://raw.githubusercontent.com/ilos-vigil/steam-review-aspect-dataset/6758afdfdda81ed46611810ba11d07cc1ca3a2e4/dataset/v1/test.csv -o data/srec-v1-test.csv
-python3 - <<'PY'
-import csv, hashlib, io
-from pathlib import Path
-
-data = Path("data/srec-v1-test.csv").read_bytes()
-if hashlib.sha256(data).hexdigest() != "67bc672a2d7f1a11eb12f7f9ecbd02c6d13a93be17090fff419d18673e323bfb":
-    raise ValueError("Wrong SRec test file")
-truth = [int(r["label_price"]) for r in csv.DictReader(io.StringIO(data.decode("utf-8-sig")))]
-with open("outputs/external_price_decisions.csv", newline="") as f:
-    rows = list(csv.DictReader(f))
-if [int(r["srec_test_row"]) for r in rows] != list(range(1, len(truth) + 1)):
-    raise ValueError("Decision rows must match every SRec test position in order")
-for method in ("keyword_rule", "tfidf", "distilbert"):
-    predicted = [int(r[method]) for r in rows]
-    if not set(predicted) <= {0, 1}:
-        raise ValueError("Expected binary decisions")
-    true_positives = sum(y * p for y, p in zip(truth, predicted))
-    print(method, 2 * true_positives / (sum(truth) + sum(predicted)))
-PY
-```
-
-### Re-run the three methods
-
-For fresh model predictions, use the model environment above, its `data/model/weak` table and `data/game_ids.txt`, and the original saved checkpoint under `data/comparison/distilbert`. These local model inputs are outside Git. Use the downloaded SRec test file from the previous step.
-
-```bash
 python evaluate_external_price.py data/srec-v1-test.csv --output data/external_price_check.json
 ```
 
