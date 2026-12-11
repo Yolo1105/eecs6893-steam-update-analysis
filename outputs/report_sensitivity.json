@@ -1,0 +1,177 @@
+{
+  "announcement_alerts": {
+    "inputs": [
+      "event_impact.csv",
+      "false_alert_rate.csv",
+      "news_coverage.csv"
+    ],
+    "estimand": "Mean across selected games of their all-announcement alert rate minus their sampled placebo rate. Insufficient-volume announcement days stay in the denominator as unflagged. Pooled rates weight dates equally.",
+    "interval_method": "Sort numeric app IDs. Within each group, resample whole games with replacement, keeping each game's event and placebo rates together. Take the 2.5th and 97.5th percentiles of the mean gaps.",
+    "draws": 20000,
+    "seed_per_group": 42,
+    "limits": "Exploratory variation across the selected high-review games. The sample of 50 placebo days per game is held fixed. The number of earlier announcements missing at the 500-item cap is unknown. Overlapping windows, omitted events and other changes can affect both rates. This is an association.",
+    "all_games": {
+      "games": 50,
+      "event_alerts": 786,
+      "event_days": 5878,
+      "event_days_below_review_minimum": 483,
+      "placebo_alerts": 222,
+      "placebo_days": 2500,
+      "pooled_event_pct": 13.3718952,
+      "pooled_placebo_pct": 8.88,
+      "equal_game_event_pct": 10.74190922,
+      "equal_game_placebo_pct": 8.88,
+      "equal_game_gap_pp": 1.86190922,
+      "percentile_95_interval_pp": [
+        -0.40076253,
+        4.12769591
+      ]
+    },
+    "below_500_news_items": {
+      "games": 42,
+      "event_alerts": 428,
+      "event_days": 3518,
+      "event_days_below_review_minimum": 479,
+      "placebo_alerts": 185,
+      "placebo_days": 2100,
+      "pooled_event_pct": 12.16600341,
+      "pooled_placebo_pct": 8.80952381,
+      "equal_game_event_pct": 9.82857947,
+      "equal_game_placebo_pct": 8.80952381,
+      "equal_game_gap_pp": 1.01905566,
+      "percentile_95_interval_pp": [
+        -1.50090999,
+        3.56226327
+      ]
+    },
+    "at_500_news_items": {
+      "games": 8,
+      "event_alerts": 358,
+      "event_days": 2360,
+      "event_days_below_review_minimum": 4,
+      "placebo_alerts": 37,
+      "placebo_days": 400,
+      "pooled_event_pct": 15.16949153,
+      "pooled_placebo_pct": 9.25,
+      "equal_game_event_pct": 15.53689041,
+      "equal_game_placebo_pct": 9.25,
+      "equal_game_gap_pp": 6.28689041,
+      "percentile_95_interval_pp": [
+        3.20579133,
+        10.17915265
+      ]
+    }
+  },
+  "pubg_complaints": {
+    "inputs": [
+      "pubg_daily_complaints.csv",
+      "pubg_two_events.json",
+      "replay_daily.csv"
+    ],
+    "count_provenance": "31 UTC dates from the classroom PUBG daily_topics Parquet, reconstructed from all 2,218 cleaned reviews in the pilot with the published complaint rule. Each date stores two integer counts.",
+    "method": "Exclude the announcement date. Reproduce the archived equal-day before/after complaint means and review totals. Drop both occurrences of one weekday and recompute the six-pair mean change.",
+    "limits": "Seven omissions describe sensitivity of the effect size to individual weekday pairs. Other announcements can affect these windows.",
+    "events": {
+      "2020-11-25": {
+        "before_reviews": 360,
+        "after_reviews": 761,
+        "before_mean_daily_complaint_pct": 44.08682521,
+        "after_mean_daily_complaint_pct": 29.80078552,
+        "full_change_pp": -14.28603969,
+        "omit_one_weekday_pair_pp": {
+          "Mon": -15.39700858,
+          "Tue": -12.40149434,
+          "Wed": -15.12541515,
+          "Thu": -14.2333513,
+          "Fri": -11.82613277,
+          "Sat": -14.866902,
+          "Sun": -16.15197365
+        },
+        "leave_one_pair_out_range_pp": [
+          -16.15197365,
+          -11.82613277
+        ]
+      },
+      "2020-12-11": {
+        "before_reviews": 385,
+        "after_reviews": 496,
+        "before_mean_daily_complaint_pct": 40.84553187,
+        "after_mean_daily_complaint_pct": 46.37218966,
+        "full_change_pp": 5.52665779,
+        "omit_one_weekday_pair_pp": {
+          "Mon": 4.92145163,
+          "Tue": 8.62247502,
+          "Wed": 5.04799513,
+          "Thu": 3.90075887,
+          "Fri": 4.21291893,
+          "Sat": 6.17426315,
+          "Sun": 5.80674178
+        },
+        "leave_one_pair_out_range_pp": [
+          3.90075887,
+          8.62247502
+        ]
+      }
+    }
+  },
+  "replay_timings": {
+    "inputs": [
+      "replay_timings.csv.gz",
+      "replay_runs.csv"
+    ],
+    "method": "Archived same-host monotonic timestamps. Subtract the final successful review-batch Parquet write from the browser's observation of the matching verified chart. Recheck both nearest-rank per-review p95s.",
+    "limits": "One chart observation per run includes record verification, daily aggregation, polling and rendering. Individual costs were not timed. The bounded replay excludes model inference and live Steam traffic.",
+    "last_review_write_to_chart_seen_range_s": [
+      1.699922833,
+      2.344254417
+    ],
+    "last_review_write_to_chart_seen_median_s": 2.175345875,
+    "runs": [
+      {
+        "run": 1,
+        "records": 2218,
+        "microbatches": 9,
+        "archived_ordered_review_parity": true,
+        "archived_daily_parity": true,
+        "send_span_s": 0.13219125,
+        "first_send_to_first_review_write_s": 1.2736305,
+        "first_send_to_last_review_write_s": 3.5289665,
+        "last_review_write_to_chart_seen_s": 1.699922833,
+        "first_send_to_chart_seen_s": 5.228889333,
+        "p95_send_to_review_write_s": 3.398029042,
+        "p95_send_to_chart_seen_upper_bound_s": 5.124758333,
+        "reviews_per_second_to_last_write": 628.51262544
+      },
+      {
+        "run": 2,
+        "records": 2218,
+        "microbatches": 9,
+        "archived_ordered_review_parity": true,
+        "archived_daily_parity": true,
+        "send_span_s": 0.13208825,
+        "first_send_to_first_review_write_s": 1.214349708,
+        "first_send_to_last_review_write_s": 3.491187541,
+        "last_review_write_to_chart_seen_s": 2.344254417,
+        "first_send_to_chart_seen_s": 5.835441958,
+        "p95_send_to_review_write_s": 3.360295541,
+        "p95_send_to_chart_seen_upper_bound_s": 5.731321542,
+        "reviews_per_second_to_last_write": 635.31390793
+      },
+      {
+        "run": 3,
+        "records": 2218,
+        "microbatches": 9,
+        "archived_ordered_review_parity": true,
+        "archived_daily_parity": true,
+        "send_span_s": 0.134226125,
+        "first_send_to_first_review_write_s": 1.219900792,
+        "first_send_to_last_review_write_s": 3.5800455,
+        "last_review_write_to_chart_seen_s": 2.175345875,
+        "first_send_to_chart_seen_s": 5.755391375,
+        "p95_send_to_review_write_s": 3.447052542,
+        "p95_send_to_chart_seen_upper_bound_s": 5.650598667,
+        "reviews_per_second_to_last_write": 619.54519852
+      }
+    ]
+  }
+}

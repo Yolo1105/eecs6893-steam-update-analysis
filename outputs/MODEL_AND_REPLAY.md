@@ -4,7 +4,7 @@ Zeming Liang · EECS 6893 · December 5, 2026
 
 ## Does DistilBERT transfer better to other games?
 
-On the same **3,000 reviews from 60 unseen games**, DistilBERT agreed more closely with the keyword labels on four of five topics. The largest gain was on balance. Across topics, precision rose and recall fell. **Human evaluation is pending.** The existing batch scores still use the team's full TF-IDF model.
+On the same **3,000 reviews from 60 unseen games**, DistilBERT agreed more closely with the keyword labels on four of five topics. The largest gain was on balance. Across topics, precision rose and recall fell. The team's five-topic blind panel awaits human labels. The [independent Price check](#external-human-check-for-price) below uses a separate published dataset. The existing batch scores still use the team's full TF-IDF model.
 
 | Topic | Rule positives | TF-IDF precision | Recall | F1 | DistilBERT precision | Recall | F1 |
 |:--|--:|--:|--:|--:|--:|--:|--:|
@@ -165,3 +165,55 @@ Each run creates a unique topic, removes it after consumption and writes to `dat
 - [Steam Reviews 2021](https://www.kaggle.com/datasets/najzeko/steam-reviews-2021) supplies text, votes and timestamps.
 - [scikit-learn](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.precision_recall_fscore_support.html) defines the macro average as the “unweighted mean” across labels.
 - [Spark 4.0.1](https://spark.apache.org/docs/4.0.1/streaming/apis-on-dataframes-and-datasets.html) explains that the available-now trigger will “process all the available data and then stop on its own.” Match the [Kafka connector](https://spark.apache.org/docs/4.0.1/streaming/structured-streaming-kafka-integration.html) to the installed Spark release.
+
+## External human check for Price
+
+We selected Price before scoring because its definition aligns across datasets. The May 2024 SRec test split contains 200 English reviews from 182 games, with 47 human-labeled Price mentions. SRec defines Price as “Price of the game or its additional content.” Sandy Khosasi writes, “I am the only annotator for this dataset.” The author selected reviews by length, helpfulness, game popularity and genre. [SRec dataset, definitions and CC BY 4.0 license](https://github.com/ilos-vigil/steam-review-aspect-dataset/blob/6758afdfdda81ed46611810ba11d07cc1ca3a2e4/README.md)
+
+| Method | True positives | False positives | Missed positives | True negatives | Precision | Recall | F1 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Keyword rule | 29 | 15 | 18 | 138 | 0.659 | 0.617 | **0.637** |
+| Matched TF-IDF | 36 | 49 | 11 | 104 | 0.424 | **0.766** | 0.545 |
+| Frozen DistilBERT | 21 | 18 | 26 | 135 | 0.538 | 0.447 | 0.488 |
+
+The rule scored highest on human Price mentions. TF-IDF found the most mentions and raised 49 false alarms. DistilBERT missed 26 of the 47 mentions. DistilBERT led TF-IDF on the original weak Price label (F1 0.763 versus 0.703). Their ranking reversed on these human annotations. This check covers one topic and one annotator. [Full counts and overlap checks](external_price.json)
+
+All 200 rows remained after screening for duplicate normalized text within SRec and matches to the 12,000 training reviews. Training and SRec shared 29 games covering 30 test reviews. SRec supplies game IDs only. Review identity and author overlap remain unknown. We used the original review text and the unchanged rule. We reconstructed TF-IDF on its original training rows and applied the saved DistilBERT checkpoint at 128 tokens. Both learned models predicted Price when its probability was strictly above 0.5. Each method reproduced all 3,000 archived Price decisions before scoring SRec. [Evaluator](../evaluate_external_price.py)
+
+### Recompute F1 from the public data
+
+From a fresh checkout, use Python 3 and curl. The first review after the CSV header is row 1. Each saved row contains its SRec test position and three binary Price decisions. The author's file supplies the human labels. [Frozen decisions](external_price_decisions.csv)
+
+```bash
+mkdir -p data
+curl -fLsS https://raw.githubusercontent.com/ilos-vigil/steam-review-aspect-dataset/6758afdfdda81ed46611810ba11d07cc1ca3a2e4/dataset/v1/test.csv -o data/srec-v1-test.csv
+python3 - <<'PY'
+import csv, hashlib, io
+from pathlib import Path
+
+data = Path("data/srec-v1-test.csv").read_bytes()
+if hashlib.sha256(data).hexdigest() != "67bc672a2d7f1a11eb12f7f9ecbd02c6d13a93be17090fff419d18673e323bfb":
+    raise ValueError("Wrong SRec test file")
+truth = [int(r["label_price"]) for r in csv.DictReader(io.StringIO(data.decode("utf-8-sig")))]
+with open("outputs/external_price_decisions.csv", newline="") as f:
+    rows = list(csv.DictReader(f))
+if [int(r["srec_test_row"]) for r in rows] != list(range(1, len(truth) + 1)):
+    raise ValueError("Decision rows must match every SRec test position in order")
+for method in ("keyword_rule", "tfidf", "distilbert"):
+    predicted = [int(r[method]) for r in rows]
+    if not set(predicted) <= {0, 1}:
+        raise ValueError("Expected binary decisions")
+    true_positives = sum(y * p for y, p in zip(truth, predicted))
+    print(method, 2 * true_positives / (sum(truth) + sum(predicted)))
+PY
+```
+
+### Re-run the three methods
+
+For fresh model predictions, use the model environment above, its `data/model/weak` table and `data/game_ids.txt`, and the original saved checkpoint under `data/comparison/distilbert`. These local model inputs are outside Git. Use the downloaded SRec test file from the previous step.
+
+```bash
+python evaluate_external_price.py data/srec-v1-test.csv --output data/external_price_check.json
+```
+
+The evaluator verifies the external file, training and test identities, frozen weights and archived decisions. It checks all 200 saved decision rows against its own predictions, then writes aggregate counts and metrics. To save a separate decision file, pass `--decisions data/external_price_check.csv` with a new filename. Training and threshold selection used zero SRec rows.

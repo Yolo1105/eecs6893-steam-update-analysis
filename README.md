@@ -2,6 +2,25 @@
 
 This project analyzes Steam reviews around official game announcements. The fixed review source is Kaggle's [Steam Reviews 2021](https://www.kaggle.com/datasets/najzeko/steam-reviews-2021) (`najzeko/steam-reviews-2021`). The full run contains 21,747,371 raw reviews and 7,713,853 cleaned English reviews. Game metadata comes from [FronkonGames Steam Games Dataset](https://huggingface.co/datasets/FronkonGames/steam-games-dataset); announcement dates come from Steam ISteamNews.
 
+## Try the two PUBG cases
+
+[Download the classroom dashboard](examples/pubg-workshop.zip) or unzip the copy in this repository. It contains 31 observed days, both announcements, their original counts and 12 source excerpts. Use Python 3.11. From inside the extracted `Live-demo` folder:
+
+```sh
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
+```
+
+In Windows Command Prompt, activate with `.venv\Scripts\activate.bat`. Select PUBG, open December 11 and find review **82530126** under the value-for-money theme. The replay page displays the verified historical run. Once the four display dependencies are installed, both pages run offline.
+
+## Check the reported results
+
+- **Announcement alerts.** Run `python report_sensitivity.py` with NumPy and pandas installed. It regenerates the equal-game comparison, the two PUBG weekday checks, and the chart-delay calculation from the committed tables. Giving the 50 games equal weight produces a gap of **+1.86 percentage points** (95% interval **−0.40 to +4.13**). [Inputs and results](outputs/report_sensitivity.json)
+- **Human price labels.** On 200 external reviews, F1 was **0.637 for the price rule, 0.545 for TF-IDF and 0.488 for DistilBERT**. The team’s separate 300-review, five-topic test awaits human labels. [Reproduce the comparison](outputs/MODEL_AND_REPLAY.md#external-human-check-for-price)
+- **Replay size.** At 4,083 real reviews, increasing the batch cap from 250 to 1,000 reduced median first-send-to-last-save time from **3.631 to 1.643 seconds**. [Nine runs, setup and limits](outputs/SCALE_REPLAY.md)
+
 ## Reproduce the source data
 
 Use Python 3.12, JDK 17, and enough disk space for the 8 GB source CSV, its shards, Spark working files, and Parquet outputs. Set `JAVA_HOME` to JDK 17. **Run `download.py` to fetch the fixed reviews dataset from Kaggle**; the script does not substitute another dataset. Set up Kaggle CLI credentials if your environment requires them.
@@ -81,7 +100,7 @@ This builds game, tag, and multi-game reviewer vertices. The game similarity sco
 
 ## 7. Model comparison and historical replay
 
-[Zeming Liang’s results and reproduction guide](outputs/MODEL_AND_REPLAY.md) covers the GPU experiment, the 300-review blind test and three Kafka replay runs. On 3,000 held-out reviews, macro-F1 against keyword labels was **0.667 for TF-IDF** and **0.776 for DistilBERT** with matched training data. Human evaluation is pending. The original full-data baseline and batch dashboard are unchanged.
+[Zeming Liang’s results and reproduction guide](outputs/MODEL_AND_REPLAY.md) covers the GPU experiment, the 300-review blind test and three Kafka replay runs. On 3,000 held-out reviews, macro-F1 against keyword labels was **0.667 for TF-IDF** and **0.776 for DistilBERT** with matched training data. The separate five-topic human panel is pending. The external price test is reported above. The original full-data baseline and batch dashboard are unchanged.
 
 To see the PUBG replay without downloading the archive or running Kafka, start `python -m streamlit run app.py --server.address 127.0.0.1` and choose **Historical replay** in the sidebar. The saved run reproduces both announcement windows. New verified runs appear automatically. [Dashboard preview](outputs/replay_dashboard.png)
 
@@ -91,6 +110,7 @@ flowchart TD
     B --> C["weak_label.py → model_comparison.py"]
     C --> D["Paired test on held-out games"]
     C --> E["Blind panel → human scoring after labeling"]
+    C --> K["Frozen price predictions → external SRec human labels"]
     B --> F["replay.py · local Kafka → Spark"]
     F --> G["Verify review records and daily totals"]
     G --> H["pages/Historical_replay.py"]

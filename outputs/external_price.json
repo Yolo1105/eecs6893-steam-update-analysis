@@ -1,0 +1,104 @@
+{
+  "scope": "Price mentions only, independently annotated by Sandy Khosasi. No SRec rows used for training, threshold selection or model selection.",
+  "source": {
+    "release": "Steam review aspect dataset, May 29, 2024",
+    "license": "CC BY 4.0",
+    "url": "https://raw.githubusercontent.com/ilos-vigil/steam-review-aspect-dataset/6758afdfdda81ed46611810ba11d07cc1ca3a2e4/dataset/v1/test.csv",
+    "sha256": "67bc672a2d7f1a11eb12f7f9ecbd02c6d13a93be17090fff419d18673e323bfb",
+    "text_field": "review",
+    "label_field": "label_price"
+  },
+  "selection": {
+    "published_rows": 200,
+    "published_price_positives": 47,
+    "duplicate_normalized_texts_removed": 0,
+    "normalized_training_text_matches_removed": 0,
+    "review_id_check": "Unavailable: SRec provides appid but no review or reviewer identifier.",
+    "evaluated_rows": 200,
+    "evaluated_price_positives": 47,
+    "evaluated_games": 182,
+    "training_games_also_evaluated": [
+      70,
+      240,
+      72850,
+      107410,
+      275390,
+      281990,
+      292030,
+      322330,
+      379430,
+      393520,
+      413150,
+      418370,
+      421020,
+      440900,
+      460930,
+      481510,
+      493340,
+      519860,
+      526870,
+      535930,
+      552500,
+      589360,
+      644560,
+      646570,
+      683320,
+      872790,
+      1118200,
+      1158310,
+      1240210
+    ],
+    "evaluated_rows_from_training_games": 30
+  },
+  "archive_verification": {
+    "train": {
+      "rows": 12000,
+      "games_represented": 244,
+      "ordered_keys_sha256": "f949a6f80473e9cb182e2f0e702e8248871746fea79a1e6a9a7aee96bcbdba31"
+    },
+    "test": {
+      "rows": 3000,
+      "games_represented": 60,
+      "ordered_keys_sha256": "71c541e06f907834bb6de410784ab4495049744684c103ca84178418222ef37c"
+    },
+    "price_decisions_matching_archive": {
+      "keyword_rule": 3000,
+      "tfidf": 3000,
+      "distilbert": 3000
+    },
+    "threshold": ">0.5",
+    "distilbert_max_tokens": 128,
+    "distilbert_weights_sha256": "a66e3d44fedc5083ac33aaa184784fdeead84d5cb532c492e4d278e105c315c6",
+    "inference_device": "mps",
+    "tfidf_features": 20856
+  },
+  "scores": {
+    "keyword_rule": {
+      "tp": 29,
+      "fp": 15,
+      "fn": 18,
+      "tn": 138,
+      "precision": 0.6590909090909091,
+      "recall": 0.6170212765957447,
+      "f1": 0.6373626373626373
+    },
+    "tfidf": {
+      "tp": 36,
+      "fp": 49,
+      "fn": 11,
+      "tn": 104,
+      "precision": 0.4235294117647059,
+      "recall": 0.7659574468085106,
+      "f1": 0.5454545454545454
+    },
+    "distilbert": {
+      "tp": 21,
+      "fp": 18,
+      "fn": 26,
+      "tn": 135,
+      "precision": 0.5384615384615384,
+      "recall": 0.44680851063829785,
+      "f1": 0.4883720930232558
+    }
+  }
+}
