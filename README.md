@@ -6,9 +6,9 @@
 
 **Video:** [Project presentation](https://www.youtube.com/watch?v=PDkvZmjtuG8)
 
-This project studies how player feedback changes around official Steam game announcements. It cleans and aggregates millions of English reviews from 50 selected games, detects complaints about performance, bugs, balance, content, and price, and compares alert rates on announcement dates with eligible ordinary dates. The repository includes reproducible analysis scripts, archived results, validation checks, a historical Kafka and Spark replay, and a dashboard for exploring individual events.
+**Report:** [Final report (PDF)](docs/report.pdf)
 
-This project analyzes Steam reviews around official game announcements. The fixed review source is Kaggle's [Steam Reviews 2021](https://www.kaggle.com/datasets/najzeko/steam-reviews-2021) (`najzeko/steam-reviews-2021`). The full run contains 21,747,371 raw reviews and 7,713,853 cleaned English reviews. Game metadata comes from [FronkonGames Steam Games Dataset](https://huggingface.co/datasets/FronkonGames/steam-games-dataset); announcement dates come from Steam ISteamNews.
+This project studies how player feedback changes around official Steam game announcements. Its fixed review source is Kaggle's [Steam Reviews 2021](https://www.kaggle.com/datasets/najzeko/steam-reviews-2021) (`najzeko/steam-reviews-2021`), with 21,747,371 raw reviews and 7,713,853 cleaned English reviews across the full dataset; 4,860,125 cleaned reviews belong to the 50 selected games. Game metadata comes from [FronkonGames Steam Games Dataset](https://huggingface.co/datasets/FronkonGames/steam-games-dataset), and announcement dates come from Steam ISteamNews. The project detects complaints about performance, bugs, balance, content, and price, compares alert rates on announcement dates with eligible ordinary dates, and includes validation checks, a historical Kafka and Spark replay, and a dashboard for exploring events.
 
 ## Check the reported results
 
@@ -22,6 +22,8 @@ python -IB validation/balance/check.py
 ```
 
 The [main verifier](reproduce_results.py) checks the archived tables and recomputes the reported counts and scores. The [external checks](validation/README.md) verify the dashboard model files and use saved predictions. The [balance check](validation/balance/README.md) changes only the keyword labels. Run full rebuilds in a separate copy because they overwrite archived files.
+
+The video was recorded on Dec 11 and shows the archived figures. The final report uses the matched-date analysis in validation/dates.
 
 - **Archived alerts.** Alerts fired on 786 of 5,878 announcement dates (13.37%) and 222 of 2,500 sampled ordinary dates (8.88%). Giving each of the 50 games equal weight yields a **+1.86 percentage-point** gap (95% interval **−0.40 to +4.13**). [Event sensitivity and PUBG weekday checks](outputs/report_sensitivity.json)
 - **[Matched dates](validation/dates/README.md#matching-by-game-month-and-review-volume).** With the same eligibility rules for both groups, the average gap per game was **+2.66 points** at 30 reviews per week and **+2.14** at 50. At 30, only **589 of 5,337** eligible announcement dates matched an ordinary date in the same game and calendar month with similar prior-week volume. The gap was **+1.24 points** (95% interval **−5.12 to +6.77**). The interval includes zero.
