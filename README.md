@@ -1,4 +1,12 @@
-# EECS 6893 · Steam Update Impact Analysis
+# Large-Scale Analysis of Player Feedback Around Game Updates on Steam
+
+**EECS 6893 final project · Project ID 202612-33**
+
+**Team:** Mohan Lu (ml5529), Zeming Liang (zl3688), Yingfu Xu (yx2995)
+
+**Video:** [Project presentation](https://www.youtube.com/watch?v=PDkvZmjtuG8)
+
+This project studies how player feedback changes around official Steam game announcements. It cleans and aggregates millions of English reviews from 50 selected games, detects complaints about performance, bugs, balance, content, and price, and compares alert rates on announcement dates with eligible ordinary dates. The repository includes reproducible analysis scripts, archived results, validation checks, a historical Kafka and Spark replay, and a dashboard for exploring individual events.
 
 This project analyzes Steam reviews around official game announcements. The fixed review source is Kaggle's [Steam Reviews 2021](https://www.kaggle.com/datasets/najzeko/steam-reviews-2021) (`najzeko/steam-reviews-2021`). The full run contains 21,747,371 raw reviews and 7,713,853 cleaned English reviews. Game metadata comes from [FronkonGames Steam Games Dataset](https://huggingface.co/datasets/FronkonGames/steam-games-dataset); announcement dates come from Steam ISteamNews.
 
