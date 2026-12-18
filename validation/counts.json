@@ -1,0 +1,194 @@
+{
+  "source": "https://huggingface.co/datasets/Aureliolo/game-review-claims/tree/54a127f6a0f0b108838927ec39e4c58bcc6d7c1e",
+  "gold_sha256": "d3d93d3fe47682e6fb25848a099feb9e25d624a2bff71320e6650c06317b6d60",
+  "recovered_file_sha256": "2fdd3aa49359738b54d93e8b2c80b5528407eb19e0f8493ee9655fef5bff89c6",
+  "scope": "One person's primary subjects, all polarities. Claims are the units. The team panel is separate.",
+  "limits": "Difficulty covers more than project balance. SteamGauge puts crashes under bugs. Unmatched flags cannot establish false positives on a multi-label task.",
+  "selection": {
+    "published": 200,
+    "recovered": 200,
+    "excluded_first_reason": {
+      "unavailable": 0,
+      "non_english": 1,
+      "training_game": 8,
+      "split_wrong": 8,
+      "ambiguous": 1,
+      "training_copy": 3,
+      "reserved_panel": 0
+    },
+    "eligible": 179,
+    "reviews": 64,
+    "games": 19,
+    "distinct_texts": 179,
+    "distinct_normalized_texts": 178,
+    "normalized_repeats_retained": 1,
+    "primary_subjects": {
+      "mods": 1,
+      "verdict": 38,
+      "gameplay": 49,
+      "controls": 2,
+      "offtopic": 16,
+      "monetisation": 5,
+      "genre": 14,
+      "updates": 1,
+      "atmosphere": 6,
+      "difficulty": 6,
+      "story": 9,
+      "price": 2,
+      "bugs": 3,
+      "policy": 1,
+      "graphics": 7,
+      "content": 13,
+      "multiplayer": 4,
+      "performance": 2
+    },
+    "other_subjects": 155
+  },
+  "archive_verification": {
+    "matches": {
+      "keyword": {
+        "performance": 3000,
+        "bugs": 3000,
+        "balance": 3000,
+        "content": 3000
+      },
+      "tfidf": {
+        "performance": 3000,
+        "bugs": 3000,
+        "balance": 3000,
+        "content": 3000
+      },
+      "distilbert": {
+        "performance": 3000,
+        "bugs": 3000,
+        "balance": 3000,
+        "content": 3000
+      }
+    },
+    "weights_sha256": "a66e3d44fedc5083ac33aaa184784fdeead84d5cb532c492e4d278e105c315c6",
+    "device": "mps",
+    "threshold": ">0.5",
+    "tfidf_features": 20856,
+    "max_length": 128,
+    "split": {
+      "train": {
+        "rows": 12000,
+        "games_represented": 244,
+        "ordered_keys_sha256": "f949a6f80473e9cb182e2f0e702e8248871746fea79a1e6a9a7aee96bcbdba31"
+      },
+      "test": {
+        "rows": 3000,
+        "games_represented": 60,
+        "ordered_keys_sha256": "71c541e06f907834bb6de410784ab4495049744684c103ca84178418222ef37c"
+      },
+      "human": {
+        "rows": 300,
+        "games_represented": 43,
+        "ordered_keys_sha256": "50dfe0c54c2a1fd634619a5c13ad17962de698f9e42e801c46ff6081df32226a"
+      }
+    },
+    "versions": {
+      "scikit-learn": "1.7.2",
+      "torch": "2.4.1",
+      "transformers": "4.44.2"
+    }
+  },
+  "topics": {
+    "performance": {
+      "human_subject": "performance",
+      "positives": 2,
+      "reviews": 1,
+      "games": 1,
+      "keyword": {
+        "flagged": 0,
+        "matched_primary": 0,
+        "missed_primary": 2,
+        "unmatched_flags": 0
+      },
+      "tfidf": {
+        "flagged": 0,
+        "matched_primary": 0,
+        "missed_primary": 2,
+        "unmatched_flags": 0
+      },
+      "distilbert": {
+        "flagged": 2,
+        "matched_primary": 0,
+        "missed_primary": 2,
+        "unmatched_flags": 2
+      }
+    },
+    "bugs": {
+      "human_subject": "bugs",
+      "positives": 3,
+      "reviews": 2,
+      "games": 2,
+      "keyword": {
+        "flagged": 2,
+        "matched_primary": 2,
+        "missed_primary": 1,
+        "unmatched_flags": 0
+      },
+      "tfidf": {
+        "flagged": 2,
+        "matched_primary": 2,
+        "missed_primary": 1,
+        "unmatched_flags": 0
+      },
+      "distilbert": {
+        "flagged": 2,
+        "matched_primary": 2,
+        "missed_primary": 1,
+        "unmatched_flags": 0
+      }
+    },
+    "balance": {
+      "human_subject": "difficulty",
+      "positives": 6,
+      "reviews": 5,
+      "games": 5,
+      "keyword": {
+        "flagged": 2,
+        "matched_primary": 0,
+        "missed_primary": 6,
+        "unmatched_flags": 2
+      },
+      "tfidf": {
+        "flagged": 1,
+        "matched_primary": 0,
+        "missed_primary": 6,
+        "unmatched_flags": 1
+      },
+      "distilbert": {
+        "flagged": 2,
+        "matched_primary": 0,
+        "missed_primary": 6,
+        "unmatched_flags": 2
+      }
+    },
+    "content": {
+      "human_subject": "content",
+      "positives": 13,
+      "reviews": 5,
+      "games": 3,
+      "keyword": {
+        "flagged": 9,
+        "matched_primary": 2,
+        "missed_primary": 11,
+        "unmatched_flags": 7
+      },
+      "tfidf": {
+        "flagged": 9,
+        "matched_primary": 2,
+        "missed_primary": 11,
+        "unmatched_flags": 7
+      },
+      "distilbert": {
+        "flagged": 9,
+        "matched_primary": 2,
+        "missed_primary": 11,
+        "unmatched_flags": 7
+      }
+    }
+  }
+}

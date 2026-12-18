@@ -1,0 +1,145 @@
+{
+  "srec": {
+    "all": {
+      "reviews": 200,
+      "games": 182,
+      "price": {
+        "tp": 32,
+        "fp": 18,
+        "fn": 15,
+        "tn": 135,
+        "precision": 0.64,
+        "recall": 0.6808510638297872,
+        "f1": 0.6597938144329897,
+        "gated_flags": 43,
+        "gated_mentions": 28
+      },
+      "technical": {
+        "tp": 32,
+        "fp": 11,
+        "fn": 25,
+        "tn": 132,
+        "precision": 0.7441860465116279,
+        "recall": 0.5614035087719298,
+        "f1": 0.64,
+        "gated_flags": 37,
+        "gated_mentions": 30
+      },
+      "price_f1_minus_rule": 0.02243117707035236,
+      "paired_game_interval_95": [
+        -0.029095074455899206,
+        0.08085936482143463
+      ]
+    },
+    "outside_training": {
+      "reviews": 170,
+      "games": 153,
+      "price": {
+        "tp": 28,
+        "fp": 12,
+        "fn": 14,
+        "tn": 116,
+        "precision": 0.7,
+        "recall": 0.6666666666666666,
+        "f1": 0.6829268292682927,
+        "gated_flags": 34,
+        "gated_mentions": 25
+      },
+      "technical": {
+        "tp": 25,
+        "fp": 11,
+        "fn": 21,
+        "tn": 113,
+        "precision": 0.6944444444444444,
+        "recall": 0.5434782608695652,
+        "f1": 0.6097560975609756,
+        "gated_flags": 30,
+        "gated_mentions": 23
+      },
+      "price_f1_minus_rule": 0.03357617991764339,
+      "paired_game_interval_95": [
+        -0.021942110177404217,
+        0.10073461091753773
+      ]
+    },
+    "training_games": {
+      "reviews": 30,
+      "games": 29,
+      "price": {
+        "tp": 4,
+        "fp": 6,
+        "fn": 1,
+        "tn": 19,
+        "precision": 0.4,
+        "recall": 0.8,
+        "f1": 0.5333333333333333,
+        "gated_flags": 9,
+        "gated_mentions": 3
+      },
+      "technical": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 4,
+        "tn": 19,
+        "precision": 1.0,
+        "recall": 0.6363636363636364,
+        "f1": 0.7777777777777778,
+        "gated_flags": 7,
+        "gated_mentions": 7
+      }
+    },
+    "outside_archive": {
+      "reviews": 156,
+      "games": 141,
+      "price": {
+        "tp": 26,
+        "fp": 11,
+        "fn": 12,
+        "tn": 107,
+        "precision": 0.7027027027027027,
+        "recall": 0.6842105263157895,
+        "f1": 0.6933333333333334,
+        "gated_flags": 31,
+        "gated_mentions": 23
+      },
+      "technical": {
+        "tp": 23,
+        "fp": 10,
+        "fn": 19,
+        "tn": 104,
+        "precision": 0.696969696969697,
+        "recall": 0.5476190476190477,
+        "f1": 0.6133333333333333,
+        "gated_flags": 27,
+        "gated_mentions": 21
+      }
+    }
+  },
+  "steamgauge": {
+    "published": 200,
+    "eligible": 179,
+    "eligible_reviews": 64,
+    "eligible_games": 19,
+    "target_statements": 24,
+    "target_reviews": 8,
+    "target_games": 6,
+    "target_by_subject": {
+      "difficulty": 6,
+      "bugs": 3,
+      "content": 13,
+      "performance": 2
+    },
+    "same_matches_all_four": 4,
+    "matches_by_subject": {
+      "bugs": 2,
+      "content": 2
+    },
+    "complaint_statements": 14,
+    "matched_complaint_statements": 1,
+    "complaint_reviews": 4,
+    "known_review_topic_pairs": 8,
+    "topic_only_matches": 4,
+    "gated_matches": 3,
+    "reviews_with_gated_matches": 1
+  }
+}

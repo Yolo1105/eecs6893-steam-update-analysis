@@ -1,0 +1,247 @@
+{
+  "bootstrap_draws": 20000,
+  "seed_per_group": 42,
+  "archived": {
+    "all": {
+      "games": 50,
+      "event_alerts": 786,
+      "event_days": 5878,
+      "placebo_alerts": 222,
+      "placebo_days": 2500,
+      "pooled_event_pct": 13.3718952,
+      "pooled_placebo_pct": 8.88,
+      "equal_game_event_pct": 10.74190922,
+      "equal_game_placebo_pct": 8.88,
+      "equal_game_gap_pp": 1.86190922,
+      "percentile_95_interval_pp": [
+        -0.40076253,
+        4.12769591
+      ]
+    },
+    "overlap_dates": 4822,
+    "overlap_alerts": 671,
+    "calendar": {
+      "games": 50,
+      "event_alerts": 778,
+      "event_days": 5510,
+      "placebo_alerts": 222,
+      "placebo_days": 2500,
+      "pooled_event_pct": 14.11978221,
+      "pooled_placebo_pct": 8.88,
+      "equal_game_event_pct": 11.82778704,
+      "equal_game_placebo_pct": 8.88,
+      "equal_game_gap_pp": 2.94778704,
+      "percentile_95_interval_pp": [
+        0.43283976,
+        5.64293868
+      ]
+    },
+    "isolated": {
+      "games": 50,
+      "event_alerts": 115,
+      "event_days": 993,
+      "placebo_alerts": 222,
+      "placebo_days": 2500,
+      "pooled_event_pct": 11.58106747,
+      "pooled_placebo_pct": 8.88,
+      "equal_game_event_pct": 11.80199349,
+      "equal_game_placebo_pct": 8.88,
+      "equal_game_gap_pp": 2.92199349,
+      "percentile_95_interval_pp": [
+        -0.37438531,
+        6.56011559
+      ]
+    },
+    "isolated_uncapped": {
+      "games": 42,
+      "event_alerts": 78,
+      "event_days": 816,
+      "placebo_alerts": 185,
+      "placebo_days": 2100,
+      "pooled_event_pct": 9.55882353,
+      "pooled_placebo_pct": 8.80952381,
+      "equal_game_event_pct": 10.58264116,
+      "equal_game_placebo_pct": 8.80952381,
+      "equal_game_gap_pp": 1.77311735,
+      "percentile_95_interval_pp": [
+        -1.79094158,
+        5.90392499
+      ]
+    }
+  },
+  "rebuild_differences": {
+    "before_reviews": 0,
+    "after_reviews": 0,
+    "delta_overall_pp": 0,
+    "delta_performance_pp": 0,
+    "delta_bugs_pp": 0,
+    "delta_balance_pp": 0,
+    "delta_content_pp": 0,
+    "delta_price_pp": 0,
+    "p_overall": 0,
+    "p_performance": 0,
+    "p_bugs": 0,
+    "p_balance": 0,
+    "p_content": 0,
+    "p_price": 0,
+    "flagged_overall": 0,
+    "flagged_performance": 0,
+    "flagged_bugs": 0,
+    "flagged_balance": 0,
+    "flagged_content": 0,
+    "flagged_price": 0,
+    "flagged": 0
+  },
+  "new_same_eligibility": {
+    "30_all": {
+      "games": 50,
+      "event_alerts": 778,
+      "event_days": 5337,
+      "placebo_alerts": 5094,
+      "placebo_days": 57045,
+      "pooled_event_pct": 14.57747798,
+      "pooled_placebo_pct": 8.92979227,
+      "equal_game_event_pct": 12.2637601,
+      "equal_game_placebo_pct": 9.60673759,
+      "equal_game_gap_pp": 2.6570225,
+      "percentile_95_interval_pp": [
+        0.67728505,
+        4.92189211
+      ]
+    },
+    "30_all_uncapped": {
+      "games": 42,
+      "event_alerts": 420,
+      "event_days": 2984,
+      "placebo_alerts": 4481,
+      "placebo_days": 51660,
+      "pooled_event_pct": 14.07506702,
+      "pooled_placebo_pct": 8.67402245,
+      "equal_game_event_pct": 11.6321105,
+      "equal_game_placebo_pct": 9.1566627,
+      "equal_game_gap_pp": 2.4754478,
+      "percentile_95_interval_pp": [
+        0.14594113,
+        5.16075937
+      ]
+    },
+    "30_isolated": {
+      "games": 50,
+      "event_alerts": 115,
+      "event_days": 905,
+      "placebo_alerts": 5094,
+      "placebo_days": 57045,
+      "pooled_event_pct": 12.70718232,
+      "pooled_placebo_pct": 8.92979227,
+      "equal_game_event_pct": 12.20054077,
+      "equal_game_placebo_pct": 9.60673759,
+      "equal_game_gap_pp": 2.59380318,
+      "percentile_95_interval_pp": [
+        -0.14915461,
+        5.70368288
+      ]
+    },
+    "30_isolated_uncapped": {
+      "games": 42,
+      "event_alerts": 78,
+      "event_days": 728,
+      "placebo_alerts": 4481,
+      "placebo_days": 51660,
+      "pooled_event_pct": 10.71428571,
+      "pooled_placebo_pct": 8.67402245,
+      "equal_game_event_pct": 11.0571022,
+      "equal_game_placebo_pct": 9.1566627,
+      "equal_game_gap_pp": 1.90043951,
+      "percentile_95_interval_pp": [
+        -1.14650816,
+        5.52507227
+      ]
+    },
+    "50_all": {
+      "games": 50,
+      "event_alerts": 748,
+      "event_days": 5089,
+      "placebo_alerts": 4619,
+      "placebo_days": 51047,
+      "pooled_event_pct": 14.69836903,
+      "pooled_placebo_pct": 9.04852391,
+      "equal_game_event_pct": 11.81053347,
+      "equal_game_placebo_pct": 9.6705292,
+      "equal_game_gap_pp": 2.14000428,
+      "percentile_95_interval_pp": [
+        0.09431478,
+        4.43703193
+      ]
+    },
+    "50_all_uncapped": {
+      "games": 42,
+      "event_alerts": 392,
+      "event_days": 2791,
+      "placebo_alerts": 4021,
+      "placebo_days": 45846,
+      "pooled_event_pct": 14.04514511,
+      "pooled_placebo_pct": 8.77066702,
+      "equal_game_event_pct": 11.06986303,
+      "equal_game_placebo_pct": 9.22602561,
+      "equal_game_gap_pp": 1.84383742,
+      "percentile_95_interval_pp": [
+        -0.54069962,
+        4.56125943
+      ]
+    },
+    "50_isolated": {
+      "games": 50,
+      "event_alerts": 107,
+      "event_days": 835,
+      "placebo_alerts": 4619,
+      "placebo_days": 51047,
+      "pooled_event_pct": 12.81437126,
+      "pooled_placebo_pct": 9.04852391,
+      "equal_game_event_pct": 12.06353043,
+      "equal_game_placebo_pct": 9.6705292,
+      "equal_game_gap_pp": 2.39300123,
+      "percentile_95_interval_pp": [
+        -0.30290237,
+        5.45251154
+      ]
+    },
+    "50_isolated_uncapped": {
+      "games": 42,
+      "event_alerts": 70,
+      "event_days": 661,
+      "placebo_alerts": 4021,
+      "placebo_days": 45846,
+      "pooled_event_pct": 10.59001513,
+      "pooled_placebo_pct": 8.77066702,
+      "equal_game_event_pct": 10.85470937,
+      "equal_game_placebo_pct": 9.22602561,
+      "equal_game_gap_pp": 1.62868376,
+      "percentile_95_interval_pp": [
+        -1.34752018,
+        5.20247036
+      ]
+    }
+  },
+  "recommendations_around_2020_12_11": {
+    "578080": {
+      "before": {
+        "recommended": 240,
+        "reviews": 385
+      },
+      "after": {
+        "recommended": 267,
+        "reviews": 496
+      }
+    },
+    "359550": {
+      "before": {
+        "recommended": 1331,
+        "reviews": 1549
+      },
+      "after": {
+        "recommended": 999,
+        "reviews": 1149
+      }
+    }
+  }
+}

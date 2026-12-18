@@ -11,6 +11,7 @@ from scipy.stats import ttest_ind
 
 TOPICS = ("overall", "performance", "bugs", "balance", "content", "price")
 PUBG_DATES = ("2020-11-25", "2020-12-11")
+MIN_REVIEWS = 30
 
 
 def evaluate(appid, day, days):
@@ -22,7 +23,10 @@ def evaluate(appid, day, days):
     n_after = sum(row["review_count"] for row in after)
     result = {"appid": appid, "event_date": day.isoformat(),
               "before_reviews": n_before, "after_reviews": n_after,
-              "insufficient": n_before < 30 or n_after < 30}
+              "before_observed_days": len(before), "after_observed_days": len(after),
+              "min_reviews_per_side": MIN_REVIEWS,
+              "before_volume_met": n_before >= MIN_REVIEWS, "after_volume_met": n_after >= MIN_REVIEWS,
+              "insufficient": min(n_before, n_after) < MIN_REVIEWS}
     flags = []
     for topic in TOPICS:
         key = "complaint_rate" if topic == "overall" else f"rate_{topic}"
@@ -40,6 +44,8 @@ def evaluate(appid, day, days):
                        f"flagged_{topic}": flagged})
         flags.append(flagged)
     result["flagged"] = any(flags)
+    result["valid_tests"] = sum(result[f"p_{topic}"] is not None for topic in TOPICS)
+    result["testable"] = not result["insufficient"] and result["valid_tests"] > 0
     return result
 
 
@@ -59,6 +65,8 @@ def main():
     parser.add_argument("--output", default="data/parquet/event_impact")
     parser.add_argument("--csv", type=Path, default=Path("outputs/event_impact.csv"))
     parser.add_argument("--false-alerts", type=Path, default=Path("outputs/false_alert_rate.csv"))
+    parser.add_argument("--control-dates", type=Path, default=Path("outputs/control_dates.csv"),
+                        help="individual sampled dates and window diagnostics for this run")
     parser.add_argument("--summary", type=Path, default=Path("outputs/event_impact.md"))
     parser.add_argument("--pubg", type=Path, default=Path("outputs/pubg_two_events.json"))
     args = parser.parse_args()
@@ -67,13 +75,15 @@ def main():
     topic_days["date"] = pd.to_datetime(topic_days["date"]).dt.date
     daily = {int(appid): {r.date: r._asdict() for r in group.itertuples(index=False)}
              for appid, group in topic_days.groupby("appid", sort=False)}
-    names = {int(row["appid"]): row["game_name"] for row in csv.DictReader(open("outputs/news_coverage.csv", encoding="utf-8"))}
+    with open("outputs/news_coverage.csv", encoding="utf-8") as stream:
+        names = {int(row["appid"]): row["game_name"] for row in csv.DictReader(stream)}
     impacts = []
     event_dates = {}
     for row in events.itertuples(index=False):
         appid, day = int(row.appid), row.event_date
         event_dates.setdefault(appid, set()).add(day)
         result = evaluate(appid, day, daily.get(appid, {}))
+        window_fields = list(result)
         result.update({"event_id": row.event_id, "title": row.title, "url": row.url,
                        "game_name": names.get(appid, "")})
         impacts.append(result)
@@ -84,14 +94,17 @@ def main():
 
     rng = np.random.default_rng(42)
     false_rows = []
+    control_dates = []
     for appid in sorted(names):
         days = daily.get(appid, {})
         if days:
             lower, upper = min(days) + timedelta(days=7), max(days) - timedelta(days=7)
-            candidates = [day for day in days if lower <= day <= upper and
-                          all(abs((day - event).days) > 7 for event in event_dates.get(appid, ())) ]
+            # A new sample must be reproducible even if Parquet partitions arrive in a different order.
+            candidates = [day for day in sorted(days) if lower <= day <= upper and
+                          all(abs((day - event).days) > 7 for event in event_dates.get(appid, ()))]
             chosen = rng.choice(candidates, size=min(50, len(candidates)), replace=False) if candidates else []
             placebo = [evaluate(appid, day, days) for day in chosen]
+            control_dates.extend(placebo)
         else:
             placebo = []
         false_rows.append({"appid": appid, "game_name": names[appid],
@@ -99,6 +112,9 @@ def main():
                            "flagged_days": sum(row["flagged"] for row in placebo),
                            "false_alert_rate": sum(row["flagged"] for row in placebo) / len(placebo) if placebo else None})
     write_csv(args.false_alerts, false_rows)
+    args.control_dates.parent.mkdir(parents=True, exist_ok=True)
+    pd.DataFrame(control_dates, columns=window_fields).rename(
+        columns={"event_date": "control_date"}).to_csv(args.control_dates, index=False)
     rates = [r["false_alert_rate"] for r in false_rows if r["false_alert_rate"] is not None]
     avg_false = float(np.mean(rates)) if rates else None
 

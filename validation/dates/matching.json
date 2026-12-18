@@ -1,0 +1,179 @@
+{
+  "all": {
+    "games": 50,
+    "event_days": 5337,
+    "event_alerts": 778,
+    "ordinary_days": 57045,
+    "ordinary_alerts": 5094,
+    "distinct_ordinary_days": 57045,
+    "equal_game_event_pct": 12.26376,
+    "equal_game_ordinary_pct": 9.606738,
+    "equal_game_gap_pp": 2.657023,
+    "percentile_95_interval_pp": [
+      0.677285,
+      4.921892
+    ],
+    "same_events_all_months_gap_pp": 2.657023,
+    "before_reviews": {
+      "medians": [
+        220.0,
+        150.0
+      ],
+      "log_smd": 0.321995
+    },
+    "after_reviews": {
+      "medians": [
+        241.0,
+        147.0
+      ],
+      "log_smd": 0.435765
+    },
+    "combined_medians": [
+      488.0,
+      310.0
+    ]
+  },
+  "month": {
+    "games": 50,
+    "event_days": 2087,
+    "event_alerts": 279,
+    "ordinary_days": 10666,
+    "ordinary_alerts": 1067,
+    "distinct_ordinary_days": 10666,
+    "equal_game_event_pct": 11.399405,
+    "equal_game_ordinary_pct": 10.005661,
+    "equal_game_gap_pp": 1.393744,
+    "percentile_95_interval_pp": [
+      -0.907176,
+      3.714668
+    ],
+    "same_events_all_months_gap_pp": 1.792668,
+    "before_reviews": {
+      "medians": [
+        208.0,
+        181.0
+      ],
+      "log_smd": 0.096996
+    },
+    "after_reviews": {
+      "medians": [
+        235.0,
+        167.0
+      ],
+      "log_smd": 0.298251
+    },
+    "combined_medians": [
+      467.0,
+      358.5
+    ],
+    "events_with_nonoverlapping_control": 1492
+  },
+  "before_120": {
+    "games": 49,
+    "event_days": 589,
+    "event_alerts": 71,
+    "ordinary_days": 589,
+    "ordinary_alerts": 55,
+    "distinct_ordinary_days": 528,
+    "equal_game_event_pct": 11.205688,
+    "equal_game_ordinary_pct": 9.969667,
+    "equal_game_gap_pp": 1.236021,
+    "percentile_95_interval_pp": [
+      -5.117726,
+      6.770571
+    ],
+    "same_events_all_months_gap_pp": 1.661995,
+    "before_reviews": {
+      "medians": [
+        168.0,
+        168.0
+      ],
+      "log_smd": 0.000154,
+      "median_mismatch_pct": 5.426357
+    },
+    "after_reviews": {
+      "medians": [
+        209.0,
+        171.0
+      ],
+      "log_smd": 0.201425,
+      "median_mismatch_pct": 36.842105
+    },
+    "combined_medians": [
+      392.0,
+      346.0
+    ]
+  },
+  "before_110": {
+    "games": 49,
+    "event_days": 412,
+    "event_alerts": 49,
+    "ordinary_days": 412,
+    "ordinary_alerts": 36,
+    "distinct_ordinary_days": 379,
+    "equal_game_event_pct": 10.524736,
+    "equal_game_ordinary_pct": 9.531026,
+    "equal_game_gap_pp": 0.99371,
+    "percentile_95_interval_pp": [
+      -5.931868,
+      7.471971
+    ],
+    "same_events_all_months_gap_pp": 0.981043,
+    "before_reviews": {
+      "medians": [
+        165.5,
+        161.5
+      ],
+      "log_smd": -0.003059,
+      "median_mismatch_pct": 2.702703
+    },
+    "after_reviews": {
+      "medians": [
+        199.0,
+        161.5
+      ],
+      "log_smd": 0.21568,
+      "median_mismatch_pct": 36.675021
+    },
+    "combined_medians": [
+      384.0,
+      325.5
+    ]
+  },
+  "both_120": {
+    "games": 42,
+    "event_days": 240,
+    "event_alerts": 18,
+    "ordinary_days": 240,
+    "ordinary_alerts": 19,
+    "distinct_ordinary_days": 218,
+    "equal_game_event_pct": 6.336339,
+    "equal_game_ordinary_pct": 8.449632,
+    "equal_game_gap_pp": -2.113293,
+    "percentile_95_interval_pp": [
+      -8.970144,
+      3.677249
+    ],
+    "same_events_all_months_gap_pp": -3.619557,
+    "before_reviews": {
+      "medians": [
+        199.5,
+        205.0
+      ],
+      "log_smd": -0.001517,
+      "median_mismatch_pct": 6.659473
+    },
+    "after_reviews": {
+      "medians": [
+        198.5,
+        188.0
+      ],
+      "log_smd": 0.021973,
+      "median_mismatch_pct": 9.880652
+    },
+    "combined_medians": [
+      396.0,
+      395.0
+    ]
+  }
+}
