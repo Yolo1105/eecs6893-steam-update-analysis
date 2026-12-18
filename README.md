@@ -4,18 +4,31 @@ This project analyzes Steam reviews around official game announcements. The fixe
 
 ## Check the reported results
 
-From the extracted project, run this offline with Python 3.11 or newer. It needs only Python's standard library.
+From the project root, run these offline checks with Python 3.11 or newer. They use only the standard library.
 
 ```sh
 python -I reproduce_results.py
+python -IB validation/verify.py
+python -IB validation/complaints.py
+python -IB validation/balance/check.py
 ```
 
-The command reads the bundled tables, checks their SHA-256 hashes and recomputes the results. A missing or changed input produces a failure with its filename. [Verifier](reproduce_results.py)
+The [main verifier](reproduce_results.py) checks the archived tables and recomputes the reported counts and scores. The [external checks](validation/README.md) verify the dashboard model files and use saved predictions. The [balance check](validation/balance/README.md) changes only the keyword labels. Run full rebuilds in a separate copy because they overwrite archived files.
 
-- **Announcement alerts.** 786 of 5,878 announcement dates (13.37%) and 222 of 2,500 placebo dates (8.88%) triggered an alert. Giving each of the 50 games equal weight yields a smaller **+1.86 percentage-point** gap. The separate `python report_sensitivity.py` analysis uses NumPy and pandas to reproduce its 95% interval of **−0.40 to +4.13** and the two PUBG weekday checks. [Event sensitivity analysis](outputs/report_sensitivity.json)
-- **Five-topic detection.** On 3,000 held-out reviews, macro-F1 against keyword labels was **0.667 TF-IDF** and **0.776 DistilBERT**. [Frozen decisions and targets](outputs/test_predictions.csv.gz)
+- **Archived alerts.** Alerts fired on 786 of 5,878 announcement dates (13.37%) and 222 of 2,500 sampled ordinary dates (8.88%). Giving each of the 50 games equal weight yields a **+1.86 percentage-point** gap (95% interval **−0.40 to +4.13**). [Event sensitivity and PUBG weekday checks](outputs/report_sensitivity.json)
+- **[Matched dates](validation/dates/README.md#matching-by-game-month-and-review-volume).** With the same eligibility rules for both groups, the average gap per game was **+2.66 points** at 30 reviews per week and **+2.14** at 50. At 30, only **589 of 5,337** eligible announcement dates matched an ordinary date in the same game and calendar month with similar prior-week volume. The gap was **+1.24 points** (95% interval **−5.12 to +6.77**). The interval includes zero.
+- **Five-topic detection.** Both comparison models trained on the same 12,000 reviews. On 3,000 held-out reviews, macro-F1 against keyword labels was **0.667 TF-IDF** and **0.776 DistilBERT**. Excluding “co-op” and “co op” from the balance rule removed 31 of 68 positive labels without changing [predictions](outputs/test_predictions.csv.gz).
 - **Human Price mentions.** On 200 published reviews, F1 was **0.637** for the rule, **0.545** for TF-IDF and **0.488** for DistilBERT. On the 170 reviews from games outside training, the rule flagged **35** and found **25** human-marked mentions. TF-IDF flagged **70** and found **33**. The rule’s F1 lead was **+0.060**, with a 95% game-level interval of **−0.057 to +0.176**. One reader supplied these Price labels. The team’s five-topic human panel awaits independent ratings. [Human scores, public data and method](outputs/MODEL_AND_REPLAY.md#external-human-check-for-price)
+- **[Dashboard model](validation/README.md#price-mentions-in-full-reviews).** A separate TF-IDF model trained on 1,509,088 reviews found 32 of 47 SRec Price mentions (F1 **0.660**). Mentions include praise. In the [SteamGauge pilot](validation/README.md#five-topic-complaint-pilot), it found **6 of 12** known complaint–topic pairs with complete text. Requiring a downvote kept **4**. The dashboard chart kept **5** across three reviews. One more pair lacked complete text. Each dataset had one annotator.
 - **Historical replay.** On the same 4,083 reviews, raising the batch cap from 250 to 1,000 cut median first-send-to-last-save time from **3.631 to 1.643 seconds** across three runs per setting. Use the included 2,218-vote PUBG sample to exercise the actual Kafka and Spark pipeline. [Run the pilot](outputs/SCALE_REPLAY.md#run-the-packaged-pilot) · [Nine measured runs](outputs/scale_replay.csv)
+
+To repeat the [date comparisons](validation/dates/README.md) offline, use Python 3.11 with NumPy, pandas and SciPy installed. The last command writes a separate copy of the sensitivity results.
+
+```sh
+python -B validation/dates/compare.py
+python -B validation/dates/match.py
+python -B report_sensitivity.py --output sensitivity-check.json
+```
 
 ## Try the two PUBG cases
 
@@ -83,7 +96,9 @@ The five rules label performance, bugs, balance, content, and price complaints. 
 python event_impact.py
 ```
 
-The script compares the seven days before and after each Steam announcement, excluding the event day. It applies Welch tests to daily complaint rates and estimates false alerts on days without nearby announcements. The measured run has 5,878 event rows and a mean per-game placebo alert rate of 8.88%. Other announcements can fall in the same window. [PUBG recommendation timeline and announcement dates](outputs/sample_timeline.png)
+The [alert rule](event_impact.py#L17-L49) compares daily complaint shares in the seven days before and after a date, excluding the date itself. Each week needs at least 30 reviews. An alert requires a change of at least five percentage points in either direction and a Welch test with p below 0.05 on the same measure. Of 5,878 archived announcements, 483 fell below the minimum and 11 more lacked a usable test. Other announcements can overlap these windows, so the results cannot establish cause. [PUBG timeline](outputs/sample_timeline.png)
+
+The [archived ordinary dates](outputs/false_alert_rate.csv) survive only as totals per game. A [fresh run](event_impact.py#L95-L117) sorts candidates before sampling up to 50 per game and saves each draw in `outputs/control_dates.csv`. It cannot recover the original dates. The [separate comparison](validation/dates/README.md#what-qualifies) uses every eligible ordinary date before matching.
 
 Around November 25, the PUBG recommendation share rose **14.76 percentage points** and the overall complaint rate fell **14.29 points**. Around December 11, recommendations fell **8.51 points** and complaints rose **5.53 points**. Recommendation shares pool votes across each week. Complaint rates average the daily shares. Every downvote counts as a complaint. A recommending review also counts when it contains both a topic keyword and a negative keyword. The direction must be measured for each window. [Both PUBG comparisons](outputs/pubg_two_events.json)
 
@@ -124,11 +139,20 @@ flowchart TD
     A["sample_reviews.py · Steam Reviews 2021"] --> B["explore.py and clean.py · separate model and PUBG tables"]
     B --> C["weak_label.py → model_comparison.py"]
     C --> D["Paired test on held-out games"]
+    D --> T["validation/balance/check.py · revised co-op labels with fixed predictions"]
     C --> E["Blind panel → human scoring after labeling"]
     C --> K["Frozen price predictions → external SRec human labels"]
     D --> L["reproduce_results.py · offline numerical checks"]
     K --> L
     M["Announcement, placebo and nine-run replay tables"] --> L
+    M --> N["report_sensitivity.py · date margins and review minimums"]
+    O["Dashboard TF-IDF model"] --> R["validation/verify.py · SRec and SteamGauge checks"]
+    R --> S["validation/complaints.py · compare model, downvote and chart filters"]
+    O --> P["Daily complaint counts"]
+    P --> Q["event_impact.py · alerts and new sampled ordinary dates"]
+    P --> U["validation/dates/compare.py · apply the same rules to both groups"]
+    M --> U
+    U --> V["validation/dates/match.py · match by game, month and prior volume"]
     B --> F["replay.py · local Kafka → Spark"]
     F --> G["Verify review records and daily totals"]
     G --> H["pages/Historical_replay.py"]

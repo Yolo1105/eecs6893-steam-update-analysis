@@ -8,6 +8,7 @@ import math
 import random
 import sys
 from collections import Counter, defaultdict
+from datetime import date, timedelta
 from pathlib import Path
 from statistics import fmean, median, quantiles
 
@@ -19,7 +20,8 @@ PRICE_METHODS = ("keyword_rule", "tfidf", "distilbert")
 DIGESTS = {
     "event_impact.csv": "e397fa417f7fd4fd6a103f70bcd5e6340816c2d2ff1a5f15bb741eb236a47ef5",
     "false_alert_rate.csv": "c0409e3f5353d51080433575befb81bf62d28de31f83187f39b3dbfe014487ab",
-    "report_sensitivity.json": "4d466bdb0eca615f69e7a5c5c95843742eb389f7601776061ee5e55c964defd7",
+    "news_coverage.csv": "54ea7a62e43621bb6866af31a0b4c7049b9d32676891f097cc0fae838002af45",
+    "report_sensitivity.json": "d9378cf231a1475ed9c0278e473833b22236bf547461d0417a220e3f07884c52",
     "model_comparison.json": "b8277788646c49435329df520958049a7a8b29ec9453dd70648df5375cb2dc19",
     "test_predictions.csv.gz": "9ca33410b7d26aec222e4ebf8e2dee841c3669ee867f42db2b6ed3cabc4c86d7",
     "external_price.json": "785b7c34d3edcd95308b4d0b8024aaa5259f3b53669bd18b2a31269ab1fc11d7",
@@ -53,36 +55,76 @@ def check(label, actual, expected):
 
 
 def announcement_alerts():
-    reference = json.loads(frozen_text("report_sensitivity.json"))["announcement_alerts"]["all_games"]
-    events = defaultdict(dict)
-    for row in table("event_impact.csv"):
-        game, day = int(row["appid"]), row["event_date"]
-        eligible = min(int(row["before_reviews"]), int(row["after_reviews"])) >= 30
-        alert = eligible and any(
-            row[f"p_{topic}"] and float(row[f"p_{topic}"]) < 0.05
-            and abs(float(row[f"delta_{topic}_pp"])) >= 5
-            for topic in ("overall", *TOPICS)
-        )
-        if day in events[game] or alert != (row["flagged"] == "True"):
-            raise ValueError(f"Duplicate or inconsistent announcement for game {game} on {day}")
-        events[game][day] = alert
+    reference = json.loads(frozen_text("report_sensitivity.json"))["announcement_alerts"]
+    coverage = {int(row["appid"]): row for row in table("news_coverage.csv")}
     controls = {int(row["appid"]): (int(row["flagged_days"]), int(row["sampled_days"]))
                 for row in table("false_alert_rate.csv")}
-    check("Games in event and placebo tables", set(events), set(controls))
-    event_count = sum(len(days) for days in events.values())
-    event_flags = sum(sum(days.values()) for days in events.values())
-    placebo_flags, placebo_count = map(sum, zip(*controls.values()))
-    equal_game_gap = 100 * fmean(sum(days.values()) / len(days) - controls[g][0] / controls[g][1]
-                                 for g, days in events.items())
-    results = dict(games=len(events), event_days=event_count, event_alerts=event_flags,
-                   placebo_days=placebo_count, placebo_alerts=placebo_flags,
-                   pooled_event_pct=100 * event_flags / event_count,
-                   pooled_placebo_pct=100 * placebo_flags / placebo_count, equal_game_gap_pp=equal_game_gap)
+    check("Coverage and control games", set(coverage), set(controls))
+    seen = set()
+    all_dates, inside = defaultdict(list), defaultdict(list)
+    excluded = Counter()
+    for row in table("event_impact.csv"):
+        game, day = int(row["appid"]), date.fromisoformat(row["event_date"])
+        before, after = int(row["before_reviews"]), int(row["after_reviews"])
+        volume = min(before, after)
+        valid = [topic for topic in ("overall", *TOPICS)
+                 if row[f"p_{topic}"] and math.isfinite(float(row[f"p_{topic}"]))]
+        alert = volume >= 30 and any(float(row[f"p_{t}"]) < .05 and abs(float(row[f"delta_{t}_pp"])) >= 5
+                                     for t in valid)
+        if ((game, day) in seen or alert != (row["flagged"] == "True")
+                or (volume < 30) != (row["insufficient"] == "True")):
+            raise ValueError(f"Duplicate or inconsistent announcement for game {game} on {day}")
+        seen.add((game, day))
+        record = (volume, bool(valid), alert)
+        all_dates[game].append(record)
+        first = date.fromisoformat(coverage[game]["review_first_date"])
+        last = date.fromisoformat(coverage[game]["review_last_date"])
+        if day < first:
+            excluded["before_first_review"] += 1
+            excluded["before_first_review_empty_both_sides"] += before == after == 0
+        if day < first + timedelta(days=7):
+            excluded["excluded_early"] += 1
+        elif day > last - timedelta(days=7):
+            excluded["excluded_late"] += 1
+        else:
+            inside[game].append(record)
+    boundary = reference["same_seven_day_boundary"]
+    for field, count in excluded.items():
+        check(field, count, boundary[field])
+    print(f"Seven-day margins exclude {excluded['excluded_early']} early and {excluded['excluded_late']} late dates.")
+    below_cap = {game for game, r in coverage.items() if int(r["news_count"]) < 500}
+    for label, events, expected in (("Original dates", all_dates, reference), ("Same margins", inside, boundary)):
+        check("Games with announcements", set(events), set(controls))
+        for key, games in (("all_games", set(controls)), ("below_500_news_items", below_cap)):
+            check_event_group(label, games, events, controls, expected[key])
+    print("Ordinary dates survive only as totals by game. The 50-review check covers announcements only.")
+    print("Run report_sensitivity.py with NumPy and pandas to regenerate the game-level intervals.")
+
+
+def check_event_group(label, games, events, controls, expected):
+    rows = [row for g in games for row in events[g]]
+    flags = {g: sum(alert for _, _, alert in events[g]) for g in games}
+    event_flags = sum(flags.values())
+    control_flags, control_count = map(sum, zip(*(controls[g] for g in games)))
+    gap = 100 * fmean(flags[g] / len(events[g]) - controls[g][0] / controls[g][1] for g in games)
+    results = dict(games=len(games), event_days=len(rows), event_alerts=event_flags,
+                   placebo_days=control_count, placebo_alerts=control_flags,
+                   pooled_event_pct=100 * event_flags / len(rows),
+                   pooled_placebo_pct=100 * control_flags / control_count, equal_game_gap_pp=gap)
     for field, value in results.items():
-        check(field, value, reference[field])
-    print(f"Announcements flagged {event_flags}/{event_count} ({results['pooled_event_pct']:.2f}%). "
-          f"Placebos flagged {placebo_flags}/{placebo_count} ({results['pooled_placebo_pct']:.2f}%).")
-    print(f"Equal-game event minus placebo gap {equal_game_gap:+.2f} percentage points ({len(events)} games).")
+        check(field, value, expected[field])
+    print(f"{label}, {len(games)} games: announcements {event_flags}/{len(rows)} ({results['pooled_event_pct']:.2f}%), "
+          f"ordinary dates {control_flags}/{control_count} ({results['pooled_placebo_pct']:.2f}%), equal-game gap {gap:+.2f} pp.")
+    for minimum, reference in zip((30, 50), expected["announcement_volume_checks"], strict=True):
+        eligible = [(valid, alert) for size, valid, alert in rows if size >= minimum]
+        tested = sum(valid for valid, _ in eligible)
+        alerts = sum(alert for _, alert in eligible)
+        audit = dict(minimum_per_side=minimum, below_minimum=len(rows) - len(eligible), volume_eligible=len(eligible),
+                     eligible_without_finite_p=len(eligible) - tested, testable=tested,
+                     tested_without_alert=tested - alerts, alerts=alerts)
+        check(f"Announcement screen at {minimum}", audit, reference)
+        print(f"  {minimum}+ reviews per side: {len(rows)-len(eligible)} below minimum, "
+              f"{len(eligible)-tested} without a valid test, {alerts}/{tested} testable dates alerted.")
 
 
 def scores(rows, target, prediction):

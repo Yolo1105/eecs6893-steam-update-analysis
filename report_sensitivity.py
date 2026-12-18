@@ -22,7 +22,22 @@ DRAWS = 20_000
 WEEKDAYS = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
 
 
-def summarize_games(games):
+def volume_check(events, minimum):
+    enough = (events.before_reviews >= minimum) & (events.after_reviews >= minimum)
+    testable = enough & events.has_test
+    # Raising the volume floor can only remove alerts from the original 30-review screen.
+    alerts = int((testable & events.flagged).sum())
+    return {
+        "minimum_per_side": minimum, "below_minimum": int((~enough).sum()),
+        "volume_eligible": int(enough.sum()), "eligible_without_finite_p": int((enough & ~events.has_test).sum()),
+        "testable": int(testable.sum()), "tested_without_alert": int(testable.sum()) - alerts, "alerts": alerts,
+    }
+
+
+def summarize_games(events, controls):
+    games = events.groupby("appid", sort=True).agg(
+        event_days=("flagged", "size"), event_alerts=("flagged", "sum"), below_minimum=("insufficient", "sum"))
+    games = games.join(controls[["sampled_days", "flagged_days"]])
     event_rate = games.event_alerts / games.event_days
     placebo_rate = games.flagged_days / games.sampled_days
     gaps_pp = 100 * (event_rate - placebo_rate).to_numpy()
@@ -32,6 +47,7 @@ def summarize_games(games):
         "games": len(games),
         "event_alerts": int(games.event_alerts.sum()), "event_days": int(games.event_days.sum()),
         "event_days_below_review_minimum": int(games.below_minimum.sum()),
+        "announcement_volume_checks": [volume_check(events, minimum) for minimum in (30, 50)],
         "placebo_alerts": int(games.flagged_days.sum()), "placebo_days": int(games.sampled_days.sum()),
         "pooled_event_pct": round(100 * games.event_alerts.sum() / games.event_days.sum(), 8),
         "pooled_placebo_pct": round(100 * games.flagged_days.sum() / games.sampled_days.sum(), 8),
@@ -43,30 +59,53 @@ def summarize_games(games):
 
 
 def announcement_alerts():
-    events = pd.read_csv(OUTPUTS / "event_impact.csv", usecols=["appid", "event_date", "flagged", "insufficient"])
+    events = pd.read_csv(OUTPUTS / "event_impact.csv", parse_dates=["event_date"])
     controls = pd.read_csv(OUTPUTS / "false_alert_rate.csv").set_index("appid", verify_integrity=True).sort_index()
-    coverage = pd.read_csv(OUTPUTS / "news_coverage.csv").set_index("appid", verify_integrity=True).sort_index()
-    games = events.groupby("appid", sort=True).agg(
-        event_days=("flagged", "size"), event_alerts=("flagged", "sum"), below_minimum=("insufficient", "sum"))
+    coverage = pd.read_csv(OUTPUTS / "news_coverage.csv", parse_dates=["review_first_date", "review_last_date"])
+    coverage = coverage.set_index("appid", verify_integrity=True).sort_index()
     if events.duplicated(["appid", "event_date"]).any() or not (
-        games.index.equals(controls.index) and games.index.equals(coverage.index)
+        set(events.appid) == set(controls.index) == set(coverage.index)
     ):
         raise ValueError("Expected distinct announcement days and matching games in all three tables")
     np.testing.assert_allclose(controls.false_alert_rate, controls.flagged_days / controls.sampled_days)
-    games = games.join(controls[["sampled_days", "flagged_days"]]).join(coverage.news_count)
+    events["has_test"] = np.isfinite(events.filter(regex="^p_")).any(axis=1)
+    below = (events.before_reviews < 30) | (events.after_reviews < 30)
+    if not below.equals(events.insufficient) or (events.flagged & (below | ~events.has_test)).any():
+        raise ValueError("Inconsistent announcement eligibility or flag")
+    events = events.join(coverage[["news_count", "review_first_date", "review_last_date"]], on="appid")
+    week = pd.Timedelta(days=7)
+    early = events.event_date < events.review_first_date + week
+    late = events.event_date > events.review_last_date - week
+    prehistory = events.event_date < events.review_first_date
+    inside = events[~(early | late)]
+    if set(inside.appid) != set(controls.index):
+        raise ValueError("At least one game lost all announcements under the seven-day boundary")
     return {
         "inputs": ["event_impact.csv", "false_alert_rate.csv", "news_coverage.csv"],
-        "estimand": "Mean across selected games of their all-announcement alert rate minus their sampled placebo rate. "
-                    "Insufficient-volume announcement days stay in the denominator as unflagged. Pooled rates weight dates equally.",
+        "estimand": "Mean within-game announcement minus ordinary-date alert rate at 30 reviews per side. "
+                    "Every selected date remains in the denominator, including dates without a usable test.",
+        "alert_rule": "At least 30 reviews per side, absolute change >= 5 percentage points and Welch p < 0.05 "
+                      "on the same overall or topic measure. Testable means enough reviews and at least one finite p.",
         "interval_method": "Sort numeric app IDs. Within each group, resample whole games with replacement, keeping each "
                            "game's event and placebo rates together. Take the 2.5th and 97.5th percentiles of the mean gaps.",
         "draws": DRAWS, "seed_per_group": SEED,
         "limits": "Exploratory variation across the selected high-review games. The sample of 50 placebo days per game is "
-                  "held fixed. The number of earlier announcements missing at the 500-item cap is unknown. "
+                  "held fixed. Only per-game control totals survive. The 50-review check covers announcements only. "
+                  "The number of earlier announcements missing at the 500-item cap is unknown. "
                   "Overlapping windows, omitted events and other changes can affect both rates. This is an association.",
-        "all_games": summarize_games(games),
-        "below_500_news_items": summarize_games(games[games.news_count < 500]),
-        "at_500_news_items": summarize_games(games[games.news_count == 500]),
+        "all_games": summarize_games(events, controls),
+        "below_500_news_items": summarize_games(events[events.news_count < 500], controls),
+        "at_500_news_items": summarize_games(events[events.news_count == 500], controls),
+        "same_seven_day_boundary": {
+            "rule": "Keep announcements from first review + 7 days through last review - 7 days inclusive. "
+                    "This matches the ordinary-date margins only. Some dates inside may still lack observations.",
+            "excluded_early": int(early.sum()), "excluded_late": int(late.sum()),
+            "before_first_review": int(prehistory.sum()),
+            "before_first_review_empty_both_sides": int((prehistory & (events.before_reviews == 0)
+                                                         & (events.after_reviews == 0)).sum()),
+            "all_games": summarize_games(inside, controls),
+            "below_500_news_items": summarize_games(inside[inside.news_count < 500], controls),
+        },
     }
 
 

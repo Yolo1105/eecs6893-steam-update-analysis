@@ -5,16 +5,37 @@
       "false_alert_rate.csv",
       "news_coverage.csv"
     ],
-    "estimand": "Mean across selected games of their all-announcement alert rate minus their sampled placebo rate. Insufficient-volume announcement days stay in the denominator as unflagged. Pooled rates weight dates equally.",
+    "estimand": "Mean within-game announcement minus ordinary-date alert rate at 30 reviews per side. Every selected date remains in the denominator, including dates without a usable test.",
+    "alert_rule": "At least 30 reviews per side, absolute change >= 5 percentage points and Welch p < 0.05 on the same overall or topic measure. Testable means enough reviews and at least one finite p.",
     "interval_method": "Sort numeric app IDs. Within each group, resample whole games with replacement, keeping each game's event and placebo rates together. Take the 2.5th and 97.5th percentiles of the mean gaps.",
     "draws": 20000,
     "seed_per_group": 42,
-    "limits": "Exploratory variation across the selected high-review games. The sample of 50 placebo days per game is held fixed. The number of earlier announcements missing at the 500-item cap is unknown. Overlapping windows, omitted events and other changes can affect both rates. This is an association.",
+    "limits": "Exploratory variation across the selected high-review games. The sample of 50 placebo days per game is held fixed. Only per-game control totals survive. The 50-review check covers announcements only. The number of earlier announcements missing at the 500-item cap is unknown. Overlapping windows, omitted events and other changes can affect both rates. This is an association.",
     "all_games": {
       "games": 50,
       "event_alerts": 786,
       "event_days": 5878,
       "event_days_below_review_minimum": 483,
+      "announcement_volume_checks": [
+        {
+          "minimum_per_side": 30,
+          "below_minimum": 483,
+          "volume_eligible": 5395,
+          "eligible_without_finite_p": 11,
+          "testable": 5384,
+          "tested_without_alert": 4598,
+          "alerts": 786
+        },
+        {
+          "minimum_per_side": 50,
+          "below_minimum": 735,
+          "volume_eligible": 5143,
+          "eligible_without_finite_p": 8,
+          "testable": 5135,
+          "tested_without_alert": 4379,
+          "alerts": 756
+        }
+      ],
       "placebo_alerts": 222,
       "placebo_days": 2500,
       "pooled_event_pct": 13.3718952,
@@ -32,6 +53,26 @@
       "event_alerts": 428,
       "event_days": 3518,
       "event_days_below_review_minimum": 479,
+      "announcement_volume_checks": [
+        {
+          "minimum_per_side": 30,
+          "below_minimum": 479,
+          "volume_eligible": 3039,
+          "eligible_without_finite_p": 11,
+          "testable": 3028,
+          "tested_without_alert": 2600,
+          "alerts": 428
+        },
+        {
+          "minimum_per_side": 50,
+          "below_minimum": 676,
+          "volume_eligible": 2842,
+          "eligible_without_finite_p": 8,
+          "testable": 2834,
+          "tested_without_alert": 2434,
+          "alerts": 400
+        }
+      ],
       "placebo_alerts": 185,
       "placebo_days": 2100,
       "pooled_event_pct": 12.16600341,
@@ -49,6 +90,26 @@
       "event_alerts": 358,
       "event_days": 2360,
       "event_days_below_review_minimum": 4,
+      "announcement_volume_checks": [
+        {
+          "minimum_per_side": 30,
+          "below_minimum": 4,
+          "volume_eligible": 2356,
+          "eligible_without_finite_p": 0,
+          "testable": 2356,
+          "tested_without_alert": 1998,
+          "alerts": 358
+        },
+        {
+          "minimum_per_side": 50,
+          "below_minimum": 59,
+          "volume_eligible": 2301,
+          "eligible_without_finite_p": 0,
+          "testable": 2301,
+          "tested_without_alert": 1945,
+          "alerts": 356
+        }
+      ],
       "placebo_alerts": 37,
       "placebo_days": 400,
       "pooled_event_pct": 15.16949153,
@@ -60,6 +121,87 @@
         3.20579133,
         10.17915265
       ]
+    },
+    "same_seven_day_boundary": {
+      "rule": "Keep announcements from first review + 7 days through last review - 7 days inclusive. This matches the ordinary-date margins only. Some dates inside may still lack observations.",
+      "excluded_early": 352,
+      "excluded_late": 16,
+      "before_first_review": 286,
+      "before_first_review_empty_both_sides": 256,
+      "all_games": {
+        "games": 50,
+        "event_alerts": 778,
+        "event_days": 5510,
+        "event_days_below_review_minimum": 172,
+        "announcement_volume_checks": [
+          {
+            "minimum_per_side": 30,
+            "below_minimum": 172,
+            "volume_eligible": 5338,
+            "eligible_without_finite_p": 0,
+            "testable": 5338,
+            "tested_without_alert": 4560,
+            "alerts": 778
+          },
+          {
+            "minimum_per_side": 50,
+            "below_minimum": 420,
+            "volume_eligible": 5090,
+            "eligible_without_finite_p": 0,
+            "testable": 5090,
+            "tested_without_alert": 4342,
+            "alerts": 748
+          }
+        ],
+        "placebo_alerts": 222,
+        "placebo_days": 2500,
+        "pooled_event_pct": 14.11978221,
+        "pooled_placebo_pct": 8.88,
+        "equal_game_event_pct": 11.82778704,
+        "equal_game_placebo_pct": 8.88,
+        "equal_game_gap_pp": 2.94778704,
+        "percentile_95_interval_pp": [
+          0.43283976,
+          5.64293868
+        ]
+      },
+      "below_500_news_items": {
+        "games": 42,
+        "event_alerts": 420,
+        "event_days": 3154,
+        "event_days_below_review_minimum": 169,
+        "announcement_volume_checks": [
+          {
+            "minimum_per_side": 30,
+            "below_minimum": 169,
+            "volume_eligible": 2985,
+            "eligible_without_finite_p": 0,
+            "testable": 2985,
+            "tested_without_alert": 2565,
+            "alerts": 420
+          },
+          {
+            "minimum_per_side": 50,
+            "below_minimum": 362,
+            "volume_eligible": 2792,
+            "eligible_without_finite_p": 0,
+            "testable": 2792,
+            "tested_without_alert": 2400,
+            "alerts": 392
+          }
+        ],
+        "placebo_alerts": 185,
+        "placebo_days": 2100,
+        "pooled_event_pct": 13.31642359,
+        "pooled_placebo_pct": 8.80952381,
+        "equal_game_event_pct": 11.11697281,
+        "equal_game_placebo_pct": 8.80952381,
+        "equal_game_gap_pp": 2.307449,
+        "percentile_95_interval_pp": [
+          -0.5606625,
+          5.42550688
+        ]
+      }
     }
   },
   "pubg_complaints": {
